@@ -37,3 +37,11 @@ This checklist is for future updates to the live church website.
 
 ## Domains
 `www.spcwesson.com` is the main address. `spcwesson.com`, `spcwesson.org` and `www.spcwesson.org` all redirect to it (set in the Vercel project's Domains settings, not in this code).
+
+## Design system (December 2026 redesign)
+
+- Pages are built from the shared pieces in `components/Heritage.tsx` (`PageHero`, `Section`, `Heading`, `Split`, `ArchPhoto`, `Cards`, `Lines`, `Quote`, `Cta`, `Faq`, `ServiceTimes`). Their styles are the `sh-*` classes in `app/spc-heritage.css`.
+- Service times are written once in `ServiceTimes` (and in the footer). Change them there so every page agrees.
+- Headings use Fraunces, loaded in `app/layout.tsx`. Colours are the `--sh-*` variables at the top of `spc-heritage.css`.
+- The older `spc-*` stylesheets still style the home hero, calendar, forms, photo slider and BLAST pages. `components/SpcPageKit.tsx` is only used by the event detail page.
+- Belief statements in `app/beliefs/page.tsx` are the church's own wording. Do not rewrite them.

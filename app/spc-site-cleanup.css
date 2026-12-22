@@ -65,8 +65,7 @@
 .spc-hero-photo.spc-logo-hero > img.spc-hero-logo-image {
   object-fit: contain !important; object-position: center !important;
   padding: clamp(45px,5vw,87px) clamp(35px,5vw,70px);
-  mix-blend-mode: screen;
-  transform: none !important; filter: contrast(1.04) saturate(1.06);
+  transform: none !important;
 }
 .spc-logo-hero-eyebrow, .spc-logo-hero-footnote {
   position:absolute; z-index:2; left:0; right:0; text-align:center;
@@ -148,7 +147,6 @@
 .spc-hero--unified .spc-button--outline { color: #f6f1e2; border-color: rgba(246,241,226,.5); }
 .spc-hero--unified .spc-button--outline:hover { background: #f6f1e2; color: #10302a; border-color: #f6f1e2; }
 .spc-hero--unified a:focus-visible { outline-color: #f6e8c2; }
-/* No stacking context here: the logo's screen blend must reach the hero background. */
 .spc-hero--unified .spc-hero-photo.spc-logo-hero { background: none; overflow: visible; isolation: auto; z-index: auto; }
 .spc-hero--unified .spc-logo-hero::after { display: none; }
 .spc-hero--unified .spc-logo-hero-eyebrow, .spc-hero--unified .spc-logo-hero-footnote { display: none; }
@@ -156,7 +154,6 @@
 @media (min-width: 1260px) {
   .spc-site .spc-hero.spc-hero--unified { padding-inline: calc((100vw - 1176px) / 2); }
   .spc-hero--unified .spc-hero-copy { padding-left: 0; padding-right: 40px; }
-  .spc-hero--unified .spc-hero-photo.spc-logo-hero > img.spc-hero-logo-image { padding: 70px 62px; }
 }
 @media (max-width: 720px) {
   .spc-site .spc-hero.spc-hero--unified {
@@ -170,3 +167,10 @@
 }
 /* Outside the Christmas season the logo keeps its ring; hold it to a true circle. */
 .spc-hero--unified .spc-logo-hero::before { inset: auto; top: 50%; left: 50%; width: min(80%, 470px); aspect-ratio: 1; transform: translate(-50%,-50%); box-shadow: 0 0 0 30px rgba(224,204,141,.035); }
+/* The logo is a transparent PNG sized against its ring, not by padding. */
+.spc-hero--unified .spc-logo-hero { container-type: inline-size; }
+.spc-site .spc-hero--unified .spc-hero-photo.spc-logo-hero > img.spc-hero-logo-image {
+  inset: auto !important; top: 50% !important; left: 50% !important;
+  width: auto !important; height: calc(min(80cqw, 470px) * .66) !important;
+  padding: 0 !important; transform: translate(-50%,-50%) !important;
+}
