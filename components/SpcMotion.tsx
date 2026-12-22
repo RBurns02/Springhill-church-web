@@ -32,8 +32,10 @@ export default function SpcMotion() {
       });
       observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
-          // Reset after exiting either end. Reveals play again on the return scroll.
-          entry.target.classList.toggle('spc-visible', entry.isIntersecting);
+          // Each block arrives once and then stays put. Replaying it on every pass got tiring.
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('spc-visible');
+          observer?.unobserve(entry.target);
         }
       }, { threshold: 0.015, rootMargin: '14px 0px 14px 0px' });
       nodes.forEach(el => observer?.observe(el));

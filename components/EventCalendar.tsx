@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { events } from '@/lib/events';
+import { dateKey, eventsFor, type CalEvent } from '@/lib/schedule';
 
 const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTH_NAMES = [
@@ -8,61 +8,7 @@ const MONTH_NAMES = [
   'July','August','September','October','November','December',
 ];
 
-interface CalEvent {
-  title: string;
-  time: string;
-  type: 'regular' | 'special';
-}
-
-// A single event list feeds both Upcoming Events and the calendar. New dates
-// are added in lib/events.ts; no duplicate date entry is needed here.
-const SPECIAL: Record<string, CalEvent[]> = {};
-for (const event of events) {
-  const key = event.expires.toISOString().slice(0, 10);
-  (SPECIAL[key] ??= []).push({ title: event.title, time: event.time, type: 'special' });
-}
-
-// Overrides replace ALL recurring events for that date
-const OVERRIDES: Record<string, CalEvent[]> = {
-  '2026-06-21': [{ title: "Father's Day Service", time: '10:00 AM', type: 'special' }],
-  '2026-06-28': [{ title: 'Sunday Service',        time: '2:00 PM',  type: 'special' }],
-  '2026-07-05': [{ title: 'Lake Service',           time: '10:00 AM', type: 'special' }],
-  '2026-07-12': [{ title: 'Merge Service',          time: '12:00 PM', type: 'special' }],
-  // The November 25 Wednesday service is moved to Tuesday, November 24.
-  '2026-11-25': [],
-  // Confirmed special services replace the usual Sunday entries on these dates.
-  '2026-12-06': SPECIAL['2026-12-06'] ?? recurringFor(new Date(2026, 11, 6)),
-  '2026-12-13': SPECIAL['2026-12-13'] ?? recurringFor(new Date(2026, 11, 13)),
-};
-
-function recurringFor(date: Date): CalEvent[] {
-  const dow = date.getDay();
-  const dom = date.getDate();
-  const events: CalEvent[] = [];
-
-  if (dow === 0) {
-    if (dom <= 7) {
-      events.push({ title: 'Friends & Family Service', time: '2:00 PM', type: 'regular' });
-    } else {
-      events.push({ title: 'Morning Service',  time: '10:00 AM', type: 'regular' });
-      events.push({ title: 'Evening Service',  time: '6:00 PM',  type: 'regular' });
-    }
-  }
-  if (dow === 3) events.push({ title: 'Wednesday Service', time: '7:30 PM', type: 'regular' });
-
-  return events;
-}
-
-function dateKey(d: Date) {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
-function eventsFor(date: Date): CalEvent[] {
-  const key = dateKey(date);
-  // A special-service override takes the place of that day's recurring services.
-  if (OVERRIDES[key]) return OVERRIDES[key];
-  return [...recurringFor(date), ...(SPECIAL[key] ?? [])];
-}
+// The schedule itself lives in lib/schedule.ts, shared with the home page.
 
 // Full list of events for the side panel, sorted by date
 function allEventsInMonth(year: number, month: number): { date: Date; events: CalEvent[] }[] {

@@ -8,6 +8,7 @@ import './spc-pages.css';
 import './spc-motion.css';
 import './spc-site-cleanup.css';
 import './spc-heritage.css';
+import './spc-stage.css';
 import './spc-christmas.css';
 import { seasonScript } from '@/lib/season';
 import Nav from '@/components/Nav';
@@ -53,10 +54,14 @@ const schema = {
   sameAs: ['https://www.facebook.com/share/1GpFMM7VC2/', 'https://www.instagram.com/spcwesson', 'https://soundcloud.com/spcwesson'],
 };
 
+// Runs before first paint: marks the page as scripted and tracks whether it has been scrolled, so the header
+// can float over the opening of a page and turn solid the moment the page moves (see app/spc-stage.css).
+const headerScript = `(function(){try{var d=document.documentElement;d.classList.add('spc-js');var s=function(){d.classList.toggle('spc-page-scrolled',window.scrollY>25)};window.addEventListener('scroll',s,{passive:true});s();}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${display.variable} ${greatVibes.variable}`}>
-      <head><script dangerouslySetInnerHTML={{ __html: seasonScript }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /></head>
+      <head><script dangerouslySetInnerHTML={{ __html: seasonScript }} /><script dangerouslySetInnerHTML={{ __html: headerScript }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /></head>
       <body className="min-h-screen flex flex-col">
         <SpcMotion />
         <Nav />

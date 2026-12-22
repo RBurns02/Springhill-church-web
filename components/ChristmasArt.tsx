@@ -1,45 +1,16 @@
 // Decorative Christmas artwork. Purely ornamental: everything here is aria-hidden.
 
-const SPRIGS = 44;
-
-export function ChristmasWreath() {
-  const sprigs = Array.from({ length: SPRIGS }, (_, i) => {
-    const angle = (360 / SPRIGS) * i;
-    // Leave a quiet gap at the top for the star.
-    if (angle < 14 || angle > 346) return null;
-    const tone = i % 3 === 0 ? '#d9c08a' : i % 3 === 1 ? '#7fa78b' : '#a9c4a4';
-    return (
-      <g key={i} transform={`rotate(${angle} 250 250)`} stroke={tone} strokeWidth="1.15" strokeLinecap="round" fill="none" opacity={i % 3 === 0 ? 0.8 : 0.62}>
-        <path d="M250 22c7 6 11 13 12 22" />
-        <path d="M250 22c-7 6-11 13-12 22" />
-        <path d="M250 16v30" />
-        <path d="M250 30c5 3 8 7 9 12M250 30c-5 3-8 7-9 12" />
-      </g>
-    );
-  });
-  const berries = [38, 96, 152, 208, 264, 322].map(angle => (
-    <g key={angle} transform={`rotate(${angle} 250 250)`}>
-      <circle cx="246" cy="33" r="3.6" fill="#a8323f" />
-      <circle cx="254.5" cy="36" r="3" fill="#8f2733" />
-      <circle cx="249" cy="41" r="2.5" fill="#b9434f" />
-    </g>
-  ));
+/** The star that rests above the centre window on the home page through the season. */
+export function ChristmasStar() {
   return (
-    <div className="spc-xmas-wreath" aria-hidden="true">
-      <svg viewBox="0 0 500 500" focusable="false">
-        <circle cx="250" cy="250" r="217" fill="none" stroke="rgba(217,192,138,.22)" strokeWidth="1" />
-        {sprigs}
-        {berries}
-      </svg>
-      <svg className="spc-xmas-star" viewBox="0 0 80 110" focusable="false">
-        <defs>
-          <radialGradient id="spc-xmas-glow"><stop offset="0" stopColor="#fff3cf" stopOpacity=".95" /><stop offset=".35" stopColor="#f0d594" stopOpacity=".35" /><stop offset="1" stopColor="#f0d594" stopOpacity="0" /></radialGradient>
-        </defs>
-        <circle cx="40" cy="42" r="38" fill="url(#spc-xmas-glow)" />
-        <path d="M40 2c1.6 24 4 34 14 40-10 6-12.4 26-14 66-1.6-40-4-60-14-66 10-6 12.4-16 14-40Z" fill="#f6e3ae" />
-        <path d="M4 42c18 1.2 28 2.4 36 0 8 2.4 18 1.2 36 0-18-1.2-28-2.4-36 0-8-2.4-18-1.2-36 0Z" fill="#f6e3ae" opacity=".9" />
-      </svg>
-    </div>
+    <svg className="spc-xmas-star" viewBox="0 0 80 110" focusable="false" aria-hidden="true">
+      <defs>
+        <radialGradient id="spc-xmas-glow"><stop offset="0" stopColor="#fff3cf" stopOpacity=".95" /><stop offset=".35" stopColor="#f0d594" stopOpacity=".35" /><stop offset="1" stopColor="#f0d594" stopOpacity="0" /></radialGradient>
+      </defs>
+      <circle cx="40" cy="42" r="38" fill="url(#spc-xmas-glow)" />
+      <path d="M40 2c1.6 24 4 34 14 40-10 6-12.4 26-14 66-1.6-40-4-60-14-66 10-6 12.4-16 14-40Z" fill="#f6e3ae" />
+      <path d="M4 42c18 1.2 28 2.4 36 0 8 2.4 18 1.2 36 0-18-1.2-28-2.4-36 0-8-2.4-18-1.2-36 0Z" fill="#f6e3ae" opacity=".9" />
+    </svg>
   );
 }
 

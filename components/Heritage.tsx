@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { NextMarker } from '@/components/NextService';
 
 export const mapsUrl = 'https://maps.google.com/?q=1090+Springhill+Road+Wesson+MS+39191';
 
@@ -118,12 +119,31 @@ export function Cta({ eyebrow, title, description, primary, secondary }: { eyebr
 /** The weekly schedule. One source so every page shows the same times. */
 export function ServiceTimes() {
   return (
-    <section className="sh-times" aria-label="Weekly service times">
-      <div className="sh-wrap sh-times-grid">
-        <div><span>Sunday worship</span><strong>10 AM &amp; 6 PM</strong><small>Except the first Sunday of each month</small></div>
-        <div><span>First Sunday</span><strong>2:00 PM only</strong><small>One Friends &amp; Family service</small></div>
-        <div><span>Wednesday</span><strong>7:30 PM</strong><small>Midweek service</small></div>
-        <div><span>Prayer gatherings</span><strong>As announced</strong><small>Often Monday at 7 PM · <Link href="/events">Check the calendar</Link></small></div>
+    <section className="sh-times" aria-labelledby="sh-times-title">
+      <div className="sh-wrap">
+        <h2 id="sh-times-title" className="sh-times-title">When we meet</h2>
+        <ul className="sh-times-rows">
+          <li>
+            <span className="sh-times-day">Sunday <NextMarker row="sunday" /></span>
+            <span className="sh-times-note">Except the first Sunday of each month</span>
+            <strong className="sh-times-hour">10 AM &amp; 6 PM</strong>
+          </li>
+          <li>
+            <span className="sh-times-day">First Sunday <NextMarker row="first-sunday" /></span>
+            <span className="sh-times-note">One Friends &amp; Family service</span>
+            <strong className="sh-times-hour">2 PM only</strong>
+          </li>
+          <li>
+            <span className="sh-times-day">Wednesday <NextMarker row="wednesday" /></span>
+            <span className="sh-times-note">Midweek service</span>
+            <strong className="sh-times-hour">7:30 PM</strong>
+          </li>
+          <li>
+            <span className="sh-times-day">Prayer</span>
+            <span className="sh-times-note">Often Monday at 7 PM. <Link href="/events">Check the calendar</Link></span>
+            <strong className="sh-times-hour">As announced</strong>
+          </li>
+        </ul>
       </div>
     </section>
   );
