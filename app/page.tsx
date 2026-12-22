@@ -28,7 +28,8 @@ export default function HomePage() {
   const christmas = isChristmasSeason();
   return (
     <div className={christmas ? 'spc-site spc-site--christmas' : 'spc-site'}>
-      <section className="spc-hero" aria-labelledby="spc-hero-heading">
+      <section className="spc-hero spc-hero--unified" aria-labelledby="spc-hero-heading">
+        {christmas && <ChristmasSnow />}
         <div className="spc-hero-copy">
           <p className="spc-eyebrow">{christmas ? 'Christmas at Springhill' : 'Wesson, Mississippi'} <span aria-hidden="true">·</span> Est. 1935</p>
           <div className="spc-hero-mark" aria-hidden="true" />
@@ -48,7 +49,7 @@ export default function HomePage() {
           <p className="spc-hero-footnote"><span aria-hidden="true" /> Everyone is welcome. No registration needed.</p>
         </div>
         <div className="spc-hero-photo spc-logo-hero">
-          {christmas && <><ChristmasSnow /><ChristmasWreath /></>}
+          {christmas && <ChristmasWreath />}
           <Image className="spc-hero-logo-image" src="/logo-gold.png" alt="Springhill Pentecostal Church logo" fill priority sizes="(max-width: 720px) 100vw, 48vw" />
           <p className="spc-logo-hero-eyebrow">Springhill Pentecostal Church · Wesson, Mississippi</p>
           <p className="spc-logo-hero-footnote">Rooted in faith since 1935</p>

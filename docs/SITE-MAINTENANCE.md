@@ -31,7 +31,7 @@ This checklist is for future updates to the live church website.
 - The animation CSS respects reduced-motion settings.
 
 ## Christmas season styling
-- The Christmas look (wreath and star in the home hero, Luke 2:11 band, header and footer greetings) switches on **December 1** and off after **January 1** automatically. The dates live in `lib/season.ts`; nothing has to be removed by hand.
+- The Christmas look (wreath, star and light snowfall in the home hero, Luke 2:11 band, header and footer greetings) switches on **December 1** and off after **January 1** automatically. The dates live in `lib/season.ts`; nothing has to be removed by hand.
 - All of its styles are in `app/spc-christmas.css`, and the artwork is in `components/ChristmasArt.tsx`. The year-round green and gold theme is untouched underneath.
 - It announces no service times. Add any confirmed Christmas service to `lib/events.ts` like any other event.
 

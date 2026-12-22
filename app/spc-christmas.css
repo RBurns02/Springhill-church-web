@@ -19,28 +19,24 @@ html[data-season='christmas'] .spc-static-footer .spc-footer-season small { disp
 html[data-season='christmas'] .spc-static-footer { border-top: 2px solid var(--spc-cranberry); }
 
 /* Hero copy */
-.spc-site--christmas .spc-hero { background: linear-gradient(180deg, #faf8f1 0%, #f5f1e6 100%); }
-.spc-site--christmas .spc-hero-copy .spc-eyebrow { color: #8a2a36; }
 .spc-site--christmas .spc-hero-mark { width: 74px; height: 13px; background: linear-gradient(var(--spc-gold), var(--spc-gold)) left center / 49px 2px no-repeat; position: relative; }
 .spc-site--christmas .spc-hero-mark::after { content: '✦'; position: absolute; right: 0; top: 50%; transform: translateY(-52%); font-size: 13px; line-height: 1; color: var(--spc-gold); }
 .spc-site--christmas .spc-hero-footnote span { background: var(--spc-berry); }
-.spc-xmas-hero-verse { margin: 0 0 30px; padding-left: 17px; border-left: 2px solid var(--spc-gold); max-width: 455px; font: italic 400 16px/1.65 var(--spc-font-serif); color: #4d5a50; }
-.spc-xmas-hero-verse cite { display: block; margin-top: 7px; font: 750 10px/1.5 Arial, sans-serif; letter-spacing: .17em; text-transform: uppercase; color: #8b7a4f; }
+.spc-xmas-hero-verse { margin: 0 0 30px; padding-left: 17px; border-left: 2px solid var(--spc-gold); max-width: 455px; font: italic 400 16px/1.65 var(--spc-font-serif); color: #e4eadc; }
+.spc-xmas-hero-verse cite { display: block; margin-top: 7px; font: 750 10px/1.5 Arial, sans-serif; letter-spacing: .17em; text-transform: uppercase; color: #d9c08a; }
 .spc-site--christmas .spc-hero-description { margin-bottom: 24px; }
 
-/* Hero panel: night sky, wreath, star, fine snow */
-.spc-site--christmas .spc-logo-hero { background: radial-gradient(ellipse at 50% 40%, #2f5547 0%, #173a31 44%, #0c2620 100%); }
+/* Hero: night sky, wreath, star, fine snow across the whole canvas */
 .spc-site--christmas .spc-logo-hero::before { display: none; }
-.spc-site--christmas .spc-hero-photo.spc-logo-hero > img.spc-hero-logo-image { padding: clamp(84px,9.5vw,150px) clamp(70px,9vw,135px); z-index: 1; }
+.spc-site--christmas .spc-hero-photo.spc-logo-hero > img.spc-hero-logo-image { padding: clamp(84px,9.5vw,128px) clamp(70px,9vw,118px); }
 .spc-xmas-wreath { position: absolute; top: 50%; left: 50%; width: min(86%, 560px); aspect-ratio: 1; transform: translate(-50%,-50%); pointer-events: none; }
 .spc-xmas-wreath > svg:first-child { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 18px rgba(231,207,146,.1)); }
 .spc-xmas-star { position: absolute; top: -3.5%; left: 50%; width: 13%; transform: translateX(-50%); overflow: visible; }
-.spc-xmas-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.spc-xmas-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .spc-xmas-snow i { position: absolute; inset: -400px 0 0; background-repeat: repeat; opacity: .5; }
 .spc-xmas-snow i:nth-child(1) { background-image: radial-gradient(circle, rgba(255,255,255,.85) 0 1.1px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.6) 0 .9px, transparent 1.4px); background-size: 190px 200px, 130px 200px; background-position: 20px 30px, 90px 140px; }
 .spc-xmas-snow i:nth-child(2) { background-image: radial-gradient(circle, rgba(246,227,174,.8) 0 1.4px, transparent 2px), radial-gradient(circle, rgba(255,255,255,.55) 0 1px, transparent 1.5px); background-size: 260px 400px, 170px 400px; background-position: 140px 70px, 40px 260px; opacity: .42; }
 .spc-xmas-snow i:nth-child(3) { background-image: radial-gradient(circle, rgba(255,255,255,.7) 0 1.8px, transparent 2.6px); background-size: 330px 400px; background-position: 250px 180px; opacity: .3; }
-.spc-site--christmas .spc-logo-hero-eyebrow, .spc-site--christmas .spc-logo-hero-footnote { z-index: 3; }
 @media (prefers-reduced-motion: no-preference) {
   .spc-xmas-snow i:nth-child(1) { animation: spc-xmas-fall 26s linear infinite; }
   .spc-xmas-snow i:nth-child(2) { animation: spc-xmas-fall 38s linear infinite; }
