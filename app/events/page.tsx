@@ -2,17 +2,33 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import EventCalendar from '@/components/EventCalendar';
 import { getUpcomingEvents } from '@/lib/events';
-import { SpcPageHero, SpcSectionHeading, SpcSectionCta } from '@/components/SpcPageKit';
+import { PageHero, Section, Heading, Cta, ServiceTimes } from '@/components/Heritage';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Events & Calendar | Springhill Pentecostal Church', description: 'See upcoming events and the church calendar at Springhill Pentecostal Church, Wesson, Mississippi.' };
 export default function EventsPage() {
   const upcoming = getUpcomingEvents();
-  return <div className="spc-subpage">
-    <SpcPageHero eyebrow="Gather with us" title="Life happens" accent="together." description="From weekly services to special gatherings, there's always a place for you at Springhill. See what's coming up." image="/photography/spc-new-03.webp" imageAlt="Worshipper raising a hand during a Springhill service" imageFit="contain" primary={{text:'View the calendar',href:'#spc-calendar'}} secondary={{text:'Plan your visit',href:'/new-here'}} />
-    <section className="spc-sub-section spc-sub-section--soft" id="spc-upcoming"><div className="spc-container"><SpcSectionHeading eyebrow="Save the date" title="Upcoming special events." description="Dates for special services and monthly BLAST will appear here as they are confirmed. Any one-week changes to our regular worship schedule will also appear below." /><div className="spc-event-list">{upcoming.length ? upcoming.map(event=><article className="spc-event-row" key={event.slug}><div className="spc-event-date-card"><span>{event.month}</span><strong>{event.day}</strong></div><div className="spc-event-row-body">{event.speakerImage && <img src={event.speakerImage} alt={`Guest speaker: ${event.speaker ?? event.title}`} loading="lazy" style={{float:"right",width:"min(28%, 128px)",height:"auto",borderRadius:12,margin:"0 0 12px 16px",objectFit:"contain"}} />}<p className="spc-eyebrow spc-eyebrow--green">{event.category}{event.rescheduled ? ' · Rescheduled' : ''}</p><h3>{event.title}</h3><p>{event.fullDate} · {event.time}</p><p>{event.description}</p><Link href={event.detailsUrl ?? `/events/${event.slug}`} className="spc-text-link">Event details <span aria-hidden="true">→</span></Link></div></article>) : <div className="spc-event-empty"><p className="spc-eyebrow spc-eyebrow--green">This month</p><h3>No special events currently listed.</h3><p>We have no confirmed special-event dates to display. The calendar below shows regular worship services. For updates on BLAST Kids Church and other gatherings, follow our announcements or contact us.</p><div className="spc-upcoming-actions"><Link href="/blast" className="spc-text-link">About BLAST Kids <span aria-hidden="true">→</span></Link><a href="https://www.facebook.com/share/1GpFMM7VC2/" target="_blank" rel="noopener noreferrer" className="spc-text-link">Church announcements <span aria-hidden="true">↗</span></a></div></div>}</div></div></section>
-    <section className="spc-sub-section" id="spc-calendar"><div className="spc-container"><SpcSectionHeading eyebrow="Church calendar" title="Find a time to join us." description="Browse our calendar and select a day for service details. Special events appear after their dates are confirmed; prayer gatherings are announced separately." /><div className="spc-calendar-shell"><EventCalendar /></div></div></section>
-    <section className="spc-sub-section spc-sub-section--sand"><div className="spc-container"><div style={{marginBottom:42,display:'flex',flexWrap:'wrap',alignItems:'center',justifyContent:'space-between',gap:18}}><div><p className="spc-eyebrow spc-eyebrow--green">Children's ministry</p><h2 style={{fontFamily:'Georgia,serif',fontSize:36,fontWeight:400,margin:'8px 0 0'}}>BLAST Kids Church</h2></div><Link href="/blast" className="spc-button spc-button--green">Learn about BLAST →</Link></div><SpcSectionHeading eyebrow="A weekly rhythm" title="There's a gathering every week."/><div className="spc-service-rhythm">{[{title:'Sunday worship',time:'10 AM & 6 PM',body:'First Sunday at 2:00 PM only'},{title:'Wednesday service',time:'7:30 PM',body:'Midweek worship and the Word'},{title:'Prayer gatherings',time:'As announced',body:'Often Monday at 7:00 PM; check confirmed dates'}].map(v=><div className="spc-rhythm-item spc-reveal" key={v.title}><p className="spc-eyebrow spc-eyebrow--green">{v.title}</p><h3>{v.time}</h3><p>{v.body}</p></div>)}</div></div></section>
-    <SpcSectionCta eyebrow="See you at Springhill" title="You are always welcome." description="Have a question about an event or need more information about the church? We'd love to hear from you." primary={{text:'Contact us',href:'/prayer'}} secondary={{text:'Plan your visit',href:'/new-here'}} />
+  return <div className="spc-subpage sh-page">
+    <PageHero eyebrow="Gather with us" title="Life happens" accent="together." description="From weekly services to special gatherings, there's always a place for you at Springhill." image="/church1.png" imageAlt="The Springhill church family worshipping together" position="center 30%" primary={{ text: 'View the calendar', href: '#spc-calendar' }} secondary={{ text: 'Plan your visit', href: '/new-here' }} />
+    <ServiceTimes />
+
+    <Section id="spc-upcoming" tone="ivory">
+      <Heading eyebrow="Save the date" title="Upcoming" accent="special events." lede="Special services and BLAST dates appear here once they are confirmed, along with any one-week changes to the regular schedule." />
+      <div className="spc-event-list">{upcoming.length ? upcoming.map(event=><article className="spc-event-row" key={event.slug}><div className="spc-event-date-card"><span>{event.month}</span><strong>{event.day}</strong></div><div className="spc-event-row-body">{event.speakerImage && <img src={event.speakerImage} alt={`Guest speaker: ${event.speaker ?? event.title}`} loading="lazy" style={{float:"right",width:"min(28%, 128px)",height:"auto",borderRadius:12,margin:"0 0 12px 16px",objectFit:"contain"}} />}<p className="sh-eyebrow">{event.category}{event.rescheduled ? ' · Rescheduled' : ''}</p><h3>{event.title}</h3><p>{event.fullDate} · {event.time}</p><p>{event.description}</p><Link href={event.detailsUrl ?? `/events/${event.slug}`} className="sh-link">Event details <span aria-hidden="true">→</span></Link></div></article>) : <div className="spc-event-empty"><p className="sh-eyebrow">This month</p><h3>No special events currently listed.</h3><p>We have no confirmed special-event dates to display. The calendar below shows regular worship services. For updates on BLAST Kids Church and other gatherings, follow our announcements or contact us.</p><div className="spc-upcoming-actions"><Link href="/blast" className="sh-link">About BLAST Kids <span aria-hidden="true">→</span></Link><a href="https://www.facebook.com/share/1GpFMM7VC2/" target="_blank" rel="noopener noreferrer" className="sh-link">Church announcements <span aria-hidden="true">↗</span></a></div></div>}</div>
+    </Section>
+
+    <Section id="spc-calendar">
+      <Heading eyebrow="Church calendar" title="Find a time" accent="to join us." lede="Select a day for service details. Prayer gatherings are announced separately." />
+      <div className="spc-calendar-shell"><EventCalendar /></div>
+    </Section>
+
+    <Section tone="sand">
+      <div className="sh-banner spc-reveal">
+        <div><p className="sh-eyebrow">Children's ministry · Ages 5–11</p><h3>BLAST Kids Church</h3><p>Our monthly kids church: Bible stories, worship, and a whole lot of adventure.</p></div>
+        <Link href="/blast" className="sh-btn sh-btn--forest">Learn about BLAST <span aria-hidden="true">→</span></Link>
+      </div>
+    </Section>
+
+    <Cta eyebrow="See you at Springhill" title="You are always welcome." description="Have a question about an event, or need more information about the church? We'd love to hear from you." primary={{ text: 'Contact us', href: '/prayer' }} secondary={{ text: 'Plan your visit', href: '/new-here' }} />
   </div>;
 }

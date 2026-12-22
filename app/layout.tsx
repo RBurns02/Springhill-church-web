@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Playfair_Display, Great_Vibes } from 'next/font/google';
+import { Inter, Fraunces, Great_Vibes } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
@@ -7,6 +7,7 @@ import './spc-redesign.css';
 import './spc-pages.css';
 import './spc-motion.css';
 import './spc-site-cleanup.css';
+import './spc-heritage.css';
 import './spc-christmas.css';
 import { seasonScript } from '@/lib/season';
 import Nav from '@/components/Nav';
@@ -14,7 +15,7 @@ import Footer from '@/components/Footer';
 import SpcMotion from '@/components/SpcMotion';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' });
+const display = Fraunces({ subsets: ['latin'], variable: '--font-display', display: 'swap', style: ['normal', 'italic'], axes: ['opsz', 'SOFT'] });
 const greatVibes = Great_Vibes({ subsets: ['latin'], weight: '400', variable: '--font-script', display: 'swap' });
 
 export const metadata: Metadata = {
@@ -54,7 +55,7 @@ const schema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfair.variable} ${greatVibes.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${display.variable} ${greatVibes.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: seasonScript }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /></head>
       <body className="min-h-screen flex flex-col">
         <SpcMotion />

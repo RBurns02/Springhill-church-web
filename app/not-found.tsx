@@ -1,2 +1,4 @@
-import Link from 'next/link';
-export default function NotFound() { return <div className="spc-subpage"><section className="spc-subhero spc-subhero--no-photo"><div className="spc-subhero-copy"><p className="spc-eyebrow spc-eyebrow--green">Page not found · 404</p><div className="spc-hero-mark"/><h1 className="spc-subhero-title">Let's get you <em>back home.</em></h1><p className="spc-subhero-description">That page isn't available, but you're always welcome at Springhill.</p><Link href="/" className="spc-button spc-button--green">Back to the homepage →</Link></div></section></div>; }
+import { PageHero } from '@/components/Heritage';
+export default function NotFound() {
+  return <div className="spc-subpage sh-page"><PageHero eyebrow="Page not found · 404" title="Let's get you" accent="back home." description="That page isn't available, but you're always welcome at Springhill." primary={{ text: 'Back to the homepage', href: '/' }} secondary={{ text: 'Plan your visit', href: '/new-here' }} /></div>;
+}

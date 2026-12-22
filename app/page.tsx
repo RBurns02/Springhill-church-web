@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import PhotoSlider from '@/components/PhotoSlider';
+import { ArchPhoto, Cards, Cta, Heading, Prose, Section, ServiceTimes, Split } from '@/components/Heritage';
 import BlastHomeFeature from '@/components/BlastHomeFeature';
 import { getUpcomingEvents } from '@/lib/events';
 import { isChristmasSeason } from '@/lib/season';
@@ -12,16 +13,6 @@ export const metadata: Metadata = {
   title: 'Springhill Pentecostal Church | Welcome Home | Wesson, MS',
   description: 'Find a place to worship and grow at Springhill Pentecostal Church in Wesson, Mississippi. Sunday 10 AM & 6 PM, Wednesday 7:30 PM. First Sundays at 2 PM only; prayer gatherings as announced.',
 };
-
-function HeartIcon() {
-  return <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M16 27 5.5 16.8C-2 8.5 9 1 16 10c7-9 18-1.5 10.5 6.8L16 27Z"/></svg>;
-}
-function BookIcon() {
-  return <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M16 7c-4-3-8-3-13-2v20c5-1 9-1 13 2 4-3 8-3 13-2V5c-5-1-9-1-13 2Zm0 0v20"/></svg>;
-}
-function SparkIcon() {
-  return <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m16 3 3.7 9.3L29 16l-9.3 3.7L16 29l-3.7-9.3L3 16l9.3-3.7L16 3Z"/></svg>;
-}
 
 export default function HomePage() {
   const upcomingEvents = getUpcomingEvents().slice(0, 2);
@@ -56,54 +47,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="spc-weekly" aria-label="Worship schedule and prayer gatherings">
-        <div className="spc-container spc-weekly-inner">
-          <div className="spc-weekly-item"><span>Sunday Worship</span><strong>10 AM &amp; 6 PM</strong><small>Except the first Sunday of each month</small></div>
-          <div className="spc-weekly-item"><span>First Sunday</span><strong>2:00 PM only</strong><small>One Friends &amp; Family service</small></div>
-          <div className="spc-weekly-item"><span>Wednesday</span><strong>7:30 PM</strong><small>Midweek service</small></div>
-          <div className="spc-weekly-item"><span>Prayer Gatherings</span><strong>As announced</strong><small>Often Monday at 7 PM · <Link href="/events">Check updates ↗</Link></small></div>
-        </div>
-      </section>
+      <ServiceTimes />
 
       {christmas && <ChristmasVerse />}
 
-      <section className="spc-welcome" aria-labelledby="spc-welcome-heading">
-        <div className="spc-container spc-welcome-grid">
-          <div className="spc-welcome-copy spc-reveal">
-            <p className="spc-eyebrow spc-eyebrow--green">Welcome home</p>
-            <h2 id="spc-welcome-heading" className="spc-section-title">Faith is better lived <em>together.</em></h2>
-            <p className="spc-text">Whether you&apos;ve grown up in church or this will be your first time through the doors, we would love to meet you. At Springhill you&apos;ll find heartfelt worship, preaching grounded in Scripture, and people who care.</p>
-            <p className="spc-text">We believe in repentance, baptism in Jesus&apos; name, and the infilling of the Holy Ghost. And we believe there&apos;s room for you to grow in your walk with God.</p>
-            <Link href="/new-here" className="spc-text-link">What to expect on your first visit <span className="spc-arrow" aria-hidden="true">→</span></Link>
+      <Section label="Welcome to Springhill">
+        <Split>
+          <Prose>
+            <p className="sh-eyebrow">Welcome home</p>
+            <h2>Faith is better lived <em>together.</em></h2>
+            <p>Whether you&apos;ve grown up in church or this will be your first time through the doors, we would love to meet you. We believe in repentance, baptism in Jesus&apos; name, and the infilling of the Holy Ghost, and we believe there&apos;s room for you to grow in your walk with God.</p>
+            <ul className="sh-inline-list">
+              <li><span><strong>Real community</strong>Friendly faces and a church family that will walk beside you.</span></li>
+              <li><span><strong>Biblical preaching</strong>Faithful teaching from the Word of God.</span></li>
+              <li><span><strong>Spirit-filled worship</strong>Heartfelt praise, prayer, and a genuine expectation that God moves.</span></li>
+            </ul>
+            <Link href="/about" className="sh-link">Our story <span aria-hidden="true">→</span></Link>
+          </Prose>
+          <div className="sh-welcome-photos">
+            <ArchPhoto src="/photography/spc-new-06.webp" alt="Three men worshipping with hands raised at Springhill" position="center 30%" />
+            <div className="sh-stamp"><strong>1935</strong><small>Established in faith</small></div>
           </div>
-          <div className="spc-welcome-photos spc-reveal">
-            <div className="spc-photo-main"><Image src="/photography/spc-new-10.webp" alt="Prayer at the altar during a Springhill service" fill sizes="(max-width: 720px) 55vw, 28vw" /></div>
-            <div className="spc-photo-side"><Image src="/photography/spc-new-00.webp" alt="Members of Springhill praying together at the altar" fill sizes="(max-width: 720px) 40vw, 20vw" /></div>
-            <div className="spc-welcome-stamp"><strong>1935</strong><small>Established in faith</small></div>
-          </div>
-        </div>
-      </section>
+        </Split>
+      </Section>
+
+      <Section tone="sand" label="Plan your first visit">
+        <Heading center eyebrow="Your first visit" title="Come as you are." accent="Leave encouraged." lede="No registration needed. Here is what you need to know for your first Sunday." />
+        <Cards columns={3} items={[
+          { title: 'When', copy: 'Sundays at 10:00 AM and 6:00 PM, and Wednesdays at 7:30 PM. On the first Sunday of each month we meet once, at 2:00 PM.' },
+          { title: 'Where', copy: '1090 Springhill Road in Wesson, Mississippi. Directions and a photo of the building are on our visit page.' },
+          { title: 'What to expect', copy: 'Heartfelt worship, prayer, and preaching from the Word of God, with a church family who is glad you came.' },
+        ]} />
+        <div className="sh-center-action"><Link href="/new-here" className="sh-btn sh-btn--forest">Plan your visit <span aria-hidden="true">→</span></Link></div>
+      </Section>
 
       <BlastHomeFeature />
-
-      <section className="spc-why" aria-labelledby="spc-expect-heading">
-        <div className="spc-container spc-why-editorial">
-          <div className="spc-why-picture spc-why-picture--framed spc-reveal">
-            <Image src="/photography/spc-new-06.webp" alt="Three men worshipping with hands raised at Springhill" fill sizes="(max-width: 720px) 100vw, 42vw" />
-            <span>THE HEART OF SPRINGHILL</span>
-          </div>
-          <div className="spc-why-detail">
-            <p className="spc-eyebrow spc-eyebrow--green spc-reveal">What to expect</p>
-            <h2 id="spc-expect-heading" className="spc-section-title spc-reveal">Come as you are.<br/><em>Leave encouraged.</em></h2>
-            <p className="spc-text spc-reveal">Real worship, genuine community, and the Word of God. Not just a list of things we do — it's the reason we're here.</p>
-            <div className="spc-expectation-lines">
-              <article className="spc-expectation-line spc-reveal"><HeartIcon/><div><h3>Real community</h3><p>Friendly faces and a church family that will walk beside you.</p></div></article>
-              <article className="spc-expectation-line spc-reveal"><BookIcon/><div><h3>Biblical preaching</h3><p>Faithful teaching from the Word of God, with room to grow.</p></div></article>
-              <article className="spc-expectation-line spc-reveal"><SparkIcon/><div><h3>Spirit-filled worship</h3><p>Heartfelt praise, prayer, and a genuine expectation that God moves.</p></div></article>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className="spc-life" aria-labelledby="spc-life-heading">
         <div className="spc-container">
@@ -114,6 +92,18 @@ export default function HomePage() {
           <PhotoSlider />
         </div>
       </section>
+
+      <Section label="Our pastor">
+        <Split flip>
+          <Prose>
+            <p className="sh-eyebrow">Our pastor and first lady</p>
+            <h2>Meet Tommy &amp; <em>Lori Lee.</em></h2>
+            <p>Pastor Tommy Lee and his wife Lori have led Springhill with faithfulness, humility, and a heart for the people of this community. His door is open to longtime members and first-time visitors alike.</p>
+            <Link href="/about" className="sh-link">About Springhill <span aria-hidden="true">→</span></Link>
+          </Prose>
+          <ArchPhoto src="/photography/spc-pastor-cropped.webp" alt="Pastor Tommy and First Lady Lori Lee" position="center 30%" caption="Pastor Tommy & Lori Lee" />
+        </Split>
+      </Section>
 
       <section className="spc-connection" aria-label="Sermons and upcoming events">
         <div className="spc-container spc-connection-grid">
@@ -144,12 +134,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="spc-prayer" aria-labelledby="spc-prayer-heading">
-        <div className="spc-container spc-prayer-grid">
-          <div className="spc-reveal"><p className="spc-eyebrow spc-eyebrow--gold">We&apos;re here for you</p><h2 id="spc-prayer-heading">Can we pray with you?</h2><p>Whatever you&apos;re facing, we believe prayer changes things. Let us stand with you.</p></div>
-          <div className="spc-prayer-actions spc-reveal"><Link href="/prayer" className="spc-button spc-button--light">Send a Prayer Request <span className="spc-arrow" aria-hidden="true">→</span></Link><Link href="/beliefs" className="spc-button spc-button--outline">What We Believe</Link></div>
-        </div>
-      </section>
+      <Cta eyebrow="We're here for you" title="Can we pray with you?" description="Whatever you're facing, we believe prayer changes things. Let us stand with you." primary={{ text: 'Send a prayer request', href: '/prayer' }} secondary={{ text: 'What we believe', href: '/beliefs' }} />
     </div>
   );
 }
