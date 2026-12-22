@@ -33,11 +33,11 @@ The home page works out the next service by itself from the weekly pattern, so a
 ## Design
 - Keep the forest-green editorial theme and existing SPC pictures throughout the main church pages.
 - Keep BLAST illustration-only; never replace the new BLAST art with church photos.
-- The home page's "Life at Springhill" photos are the list passed to `PhotoRibbon` in `app/page.tsx`. Old photos remain in `public/` for future use.
+- The home page's "Life at Springhill" photos are the list passed to `PhotoRibbon` in `app/page.tsx`. See "The row of photos on the home page" below.
 - The animation CSS respects reduced-motion settings.
 
 ## Christmas season styling
-- The Christmas look (Christmas headline, a star above the centre window and light snowfall at the top of the home page, Luke 2:11 band, header and footer greetings) switches on **December 1** and off after **January 1** automatically. The dates live in `lib/season.ts`; nothing has to be removed by hand.
+- The Christmas look (Christmas headline at the top of the home page, the Luke 2:11 band with light snowfall behind it, header and footer greetings) switches on **December 1** and off after **January 1** automatically. The dates live in `lib/season.ts`; nothing has to be removed by hand.
 - All of its styles are in `app/spc-christmas.css`, and the artwork is in `components/ChristmasArt.tsx`. The year-round green and gold theme is untouched underneath.
 - It announces no service times. Add any confirmed Christmas service to `lib/events.ts` like any other event.
 
@@ -50,12 +50,24 @@ The home page works out the next service by itself from the weekly pattern, so a
 - Service times are written once in `ServiceTimes` (and in the footer). Change them there so every page agrees.
 - Headings use Fraunces, loaded in `app/layout.tsx`. Colours are the `--sh-*` variables at the top of `spc-heritage.css`.
 - The older `spc-*` stylesheets still style the header, calendar, forms and BLAST pages. Church photos live in `public/photography/2026/`. The link preview image is `public/og-springhill.png`.
-- Every page opens on a dark green canvas with the header floating over it, and photos sit in arched "church window" frames. Those styles, and the moving parts of the home page, are in `app/spc-stage.css`.
+- Every page opens on a dark green canvas with the header floating over it, and photos sit in arched "church window" frames. Those styles, and the top and the photo row of the home page, are in `app/spc-stage.css`.
 
-## The moving windows at the top of the home page
-- `components/HomeStage.tsx` shows three arched windows of footage from a Sunday service. Phones show one window with its own longer clip.
-- The clips are in `public/video/`: `hero-worship.mp4`, `hero-word.mp4`, `hero-praise.mp4` (left, centre, right) and `hero-phone.mp4`. Each has a still picture with the same name ending in `.webp`, shown first and whenever video is switched off.
-- To replace a clip, keep the file name and make it upright (720 x 1280), without sound, about 8 to 15 seconds, and under about 1.5 MB, with a matching still frame. Use footage the people in it are happy to have on the website, and nothing of children.
-- Visitors can pause the footage. It does not play at all for people whose device asks for reduced motion or data saving; they see the still pictures.
+## The photo at the top of the home page
+- `components/HomeStage.tsx` shows one still photograph behind the headline. Nothing at the top of the page moves or plays.
+- The photo is saved four times in `public/photography/hero/`, in two shapes:
+  - wide, for computers: `home-wide-2400.webp` (2400 x 1500) and `home-wide-1600.webp` (1600 x 1000)
+  - tall, for phones and upright tablets: `home-tall-1800.webp` (1800 x 1883) and `home-tall-1200.webp` (1200 x 1255)
+- To change the photo, replace all four files, keeping the names and sizes, and rewrite the description (`alt`) at the top of `components/HomeStage.tsx` to say what the new photo shows. Save them as WebP at around 100 KB each.
+- Choose a photo with the people in the upper two thirds; the headline and buttons sit over the bottom left on computers. On phones the whole tall photo shows above the headline.
+- If the faces sit somewhere else in a new photo, change the two `object-position` values for `.sh-stage-photo img` in `app/spc-stage.css`. They decide which part is kept when a screen has to trim the photo.
+- Use a photo the people in it are happy to have on the website, and none where a child can be recognised.
+
+## The row of photos on the home page
+- "Life at Springhill" is a row of photos that drifts slowly sideways by itself. It does not follow the page as it scrolls. Visitors can drag or swipe it, and pause it with the button underneath.
+- The photos and their descriptions are the list passed to `PhotoRibbon` in `app/page.tsx`, with the files in `public/photography/2026/`. Keep an even number of photos, so the arched and square frames keep alternating where the row repeats.
+- The speed is the two numbers `SLOWEST` and `FASTEST` at the top of `components/PhotoRibbon.tsx`.
+- For people whose device asks for reduced motion, the row stays still and can be swiped by hand.
+
+## Service times and wording
 - The "Next service" line and the "Next" marker beside the service times are worked out in the visitor's browser from `lib/schedule.ts`, in church (Central) time.
 - Belief statements in `app/beliefs/page.tsx` are the church's own wording. Do not rewrite them.

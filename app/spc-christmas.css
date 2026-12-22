@@ -19,8 +19,7 @@ html[data-season='christmas'] .spc-static-footer .spc-footer-season p { font: it
 html[data-season='christmas'] .spc-static-footer .spc-footer-season small { display: block; margin-top: 9px; font-size: 10px; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; color: #a9bdaf; }
 html[data-season='christmas'] .spc-static-footer { border-top: 2px solid var(--spc-cranberry); }
 
-/* Home opening: a star above the centre window and fine snow (placed by spc-stage.css) */
-.spc-xmas-star { position: absolute; overflow: visible; }
+/* Fine snow behind the scripture band */
 .spc-xmas-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .spc-xmas-snow i { position: absolute; inset: -400px 0 0; background-repeat: repeat; opacity: .5; }
 .spc-xmas-snow i:nth-child(1) { background-image: radial-gradient(circle, rgba(255,255,255,.85) 0 1.1px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.6) 0 .9px, transparent 1.4px); background-size: 190px 200px, 130px 200px; background-position: 20px 30px, 90px 140px; }
@@ -30,13 +29,12 @@ html[data-season='christmas'] .spc-static-footer { border-top: 2px solid var(--s
   .spc-xmas-snow i:nth-child(1) { animation: spc-xmas-fall 26s linear infinite; }
   .spc-xmas-snow i:nth-child(2) { animation: spc-xmas-fall 38s linear infinite; }
   .spc-xmas-snow i:nth-child(3) { animation: spc-xmas-fall 52s linear infinite; }
-  .spc-xmas-star { animation: spc-xmas-twinkle 5.5s ease-in-out infinite; }
 }
 @keyframes spc-xmas-fall { to { transform: translateY(400px); } }
-@keyframes spc-xmas-twinkle { 0%,100% { opacity: .82; } 50% { opacity: 1; filter: drop-shadow(0 0 9px rgba(246,227,174,.55)); } }
 
 /* Scripture band */
-.spc-xmas-verse { background: radial-gradient(ellipse at 50% 0%, #6b1d2a 0%, var(--spc-cranberry) 45%, var(--spc-cranberry-deep) 100%); color: #fbf3df; text-align: center; padding: 84px 0 80px; }
+.spc-xmas-verse { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #6b1d2a 0%, var(--spc-cranberry) 45%, var(--spc-cranberry-deep) 100%); color: #fbf3df; text-align: center; padding: 84px 0 80px; }
+.spc-xmas-verse > .spc-container { position: relative; z-index: 1; }
 .spc-xmas-verse-rule { display: flex; align-items: center; justify-content: center; gap: 16px; color: #d9c08a; margin-bottom: 30px; }
 .spc-xmas-verse-rule > span { font-size: 15px; line-height: 1; }
 .spc-xmas-sprig { width: 108px; height: 22px; }

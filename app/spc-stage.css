@@ -1,7 +1,7 @@
 /* SPRINGHILL — the opening "stage" and the moving parts of the home page (December 2026).
-   Three tall arched windows play footage from a Sunday at Springhill. The header floats
-   over them until the page scrolls. Everything here falls back to still photos and plain
-   layout when motion is reduced or scripts are off. See components/HomeStage.tsx. */
+   One still photograph fills the first screen of the home page, and the header floats over
+   it until the page scrolls. Everything here falls back to a plain, still layout when
+   motion is reduced or scripts are off. See components/HomeStage.tsx. */
 :root { --sh-night: #06140f; --sh-header-h: 116px; --sh-stage-top: 0px; }
 @media (max-width: 720px) { :root { --sh-header-h: 70px; } }
 
@@ -16,23 +16,18 @@
   html.spc-js:has(:is(.sh-stage, .sh-hero)):not(.spc-page-scrolled) .spc-header:not(:has(.spc-mobile-menu[data-open='true'])) .spc-topline { background: transparent; border-bottom-color: rgba(255,255,255,.14); }
 }
 
-/* ── Stage ── */
-.sh-stage { position: relative; isolation: isolate; display: grid; align-items: end; min-height: max(100vh, 600px); min-height: max(100svh, 600px); padding: calc(var(--sh-stage-top) + 48px) 0 clamp(30px, 5vh, 58px); overflow: hidden; color: #fbf6e9; background: radial-gradient(120% 70% at 50% 0%, #133a2f 0%, #0a231c 48%, var(--sh-night) 100%); }
-.sh-stage-windows { position: absolute; z-index: -2; top: calc(var(--sh-stage-top) + 16px); bottom: 0; left: 50%; width: min(1720px, calc(100% - clamp(28px, 5.4vw, 84px))); transform: translateX(-50%); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.3vw, 20px); }
-.sh-window { position: relative; overflow: hidden; border-radius: 999px 999px 0 0; background: #0f3028; transform: translate3d(0, calc(var(--stage-p, 0) * 6vh), 0); }
-.sh-window--worship, .sh-window--praise { margin-top: clamp(26px, 7.5vh, 84px); }
-.sh-window picture, .sh-window img, .sh-window video { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sh-window img, .sh-window video { object-fit: cover; object-position: center 24%; }
-.sh-window video { opacity: 0; transition: opacity 1.1s ease; }
-.sh-window.is-live video { opacity: 1; }
-/* A fine gold frame, and a second line set just inside it like window leading. */
-.sh-window::before, .sh-window::after { content: ''; position: absolute; z-index: 1; pointer-events: none; border-radius: 999px 999px 0 0; border: 1px solid rgba(236,217,168,.5); border-bottom: 0; }
-.sh-window::before { inset: 0; }
-.sh-window::after { inset: 11px 11px 0; border-color: rgba(236,217,168,.26); }
+/* ── Stage: one still photograph, edge to edge ── */
+/* Exactly one screen tall: the whole screen when the menu floats over it, the screen less the menu when it does not. */
+.sh-stage { position: relative; isolation: isolate; display: grid; align-items: end; min-height: max(100vh - var(--sh-header-h) + var(--sh-stage-top), 600px); min-height: max(100svh - var(--sh-header-h) + var(--sh-stage-top), 600px); padding: calc(var(--sh-stage-top) + 48px) 0 clamp(30px, 5vh, 58px); overflow: hidden; color: #fbf6e9; background: radial-gradient(120% 70% at 50% 0%, #133a2f 0%, #0a231c 48%, var(--sh-night) 100%); }
+.sh-stage-photo { position: absolute; z-index: -2; inset: 0; display: block; }
+/* When a narrower window has to trim the sides, it keeps the faces on the right. */
+.sh-stage-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 0; }
+/* Darker along the top for the menu and towards the bottom left for the words. The faces stay clear. */
 .sh-stage-scrim { position: absolute; z-index: -1; inset: 0; pointer-events: none; background:
-  linear-gradient(180deg, rgba(6,20,15,.66) 0, rgba(6,20,15,.2) 17%, rgba(6,20,15,.04) 30%, rgba(6,20,15,.2) 42%, rgba(6,20,15,.66) 56%, rgba(6,20,15,.88) 72%, rgba(6,20,15,.97) 88%, var(--sh-night) 100%); }
+  linear-gradient(180deg, rgba(6,20,15,.72) 0, rgba(6,20,15,.36) 12%, rgba(6,20,15,.06) 25%, rgba(6,20,15,.06) 38%, rgba(6,20,15,.42) 54%, rgba(6,20,15,.8) 71%, rgba(6,20,15,.96) 88%, var(--sh-night) 100%),
+  linear-gradient(90deg, rgba(6,20,15,.38) 0, rgba(6,20,15,.14) 40%, rgba(6,20,15,0) 70%); }
 
-.sh-stage-content { position: relative; display: grid; gap: clamp(16px, 2.6vh, 28px); transform: translate3d(0, calc(var(--stage-p, 0) * -4vh), 0); opacity: calc(1 - var(--stage-p, 0) * 1.15); }
+.sh-stage-content { position: relative; display: grid; gap: clamp(16px, 2.6vh, 28px); }
 .sh-stage-title { margin: 0; font-family: var(--sh-serif); font-weight: 400; font-size: clamp(3.2rem, min(9.3vw, 15.5vh), 9.6rem); line-height: .9; letter-spacing: -.045em; font-variation-settings: 'opsz' 144, 'SOFT' 30; color: #fbf6e9; text-shadow: 0 2px 50px rgba(6,20,15,.55); }
 .sh-stage-line { display: block; overflow: hidden; padding: .07em .04em .16em 0; margin: -.07em 0 -.16em; }
 .sh-stage-line > span { display: block; }
@@ -40,12 +35,7 @@
 .sh-stage-foot p { margin: 0; font-size: clamp(1rem, 1.22vw, 1.14rem); line-height: 1.62; color: rgba(248,244,234,.86); text-wrap: pretty; }
 .sh-stage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .sh-stage .sh-btn { min-height: 56px; padding: 17px 28px; }
-.sh-stage-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-left: 4px; padding: 0; border: 1px solid rgba(246,241,226,.4); border-radius: 50%; background: rgba(6,20,15,.35); color: #f6f1e2; cursor: pointer; transition: background-color .25s ease, border-color .25s ease; }
-.sh-stage-toggle:hover { background: rgba(246,241,226,.16); border-color: rgba(246,241,226,.8); }
-.sh-stage-toggle [data-icon] { display: block; width: 12px; height: 13px; }
-.sh-stage-toggle [data-icon='pause'] { border-left: 4px solid currentColor; border-right: 4px solid currentColor; }
-.sh-stage-toggle [data-icon='play'] { width: 0; height: 0; margin-left: 3px; border: 7px solid transparent; border-left: 11px solid currentColor; border-right: 0; }
-.sh-stage a:focus-visible, .sh-stage button:focus-visible { outline: 3px solid var(--sh-candle); outline-offset: 4px; }
+.sh-stage a:focus-visible { outline: 3px solid var(--sh-candle); outline-offset: 4px; }
 
 /* Next service: one live line above the headline */
 .sh-next-slot { min-height: 50px; display: flex; align-items: flex-end; }
@@ -57,27 +47,19 @@
 .sh-next strong { font: italic 400 1.62em/1.15 var(--sh-serif); letter-spacing: -.015em; color: var(--sh-candle); }
 .sh-next-detail { color: rgba(243,236,217,.74); }
 
-/* Christmas: fine snow behind the words, and the star resting above the centre window */
-.sh-stage .spc-xmas-snow { z-index: -1; }
-.sh-stage-windows .spc-xmas-star { top: 0; left: 50%; z-index: 2; width: clamp(40px, 3.9vw, 62px); transform: translate(-50%, -62%); }
-.spc-site--christmas .sh-stage-windows { top: calc(var(--sh-stage-top) + 46px); }
-
-/* The opening sequence: windows rise, the headline follows, then the details. */
+/* The opening: the photo settles, the headline rises, then the details. Once, on arrival. */
 @media (prefers-reduced-motion: no-preference) {
-  .sh-window { animation: sh-window-rise 1.3s cubic-bezier(.16,.72,.12,1) both; animation-delay: calc(var(--i, 0) * 150ms + 60ms); }
-  .sh-window img, .sh-window video { animation: sh-window-settle 3s cubic-bezier(.16,.72,.12,1) both; animation-delay: calc(var(--i, 0) * 150ms + 60ms); }
-  .sh-stage-line > span { animation: sh-line-rise 1.1s cubic-bezier(.16,.8,.12,1) both; animation-delay: calc(var(--l, 0) * 120ms + 480ms); }
-  .sh-stage-foot { animation: sh-fade-up .9s ease both; animation-delay: 980ms; }
+  .sh-stage-photo { animation: sh-photo-settle 2.2s cubic-bezier(.16,.72,.12,1) both; }
+  .sh-stage-line > span { animation: sh-line-rise 1.1s cubic-bezier(.16,.8,.12,1) both; animation-delay: calc(var(--l, 0) * 120ms + 380ms); }
+  .sh-stage-foot { animation: sh-fade-up .9s ease both; animation-delay: 880ms; }
   .sh-next { animation: sh-fade-up .8s ease both; }
-  .sh-stage-windows .spc-xmas-star { animation: sh-star-in 1.6s ease 1.25s both, spc-xmas-twinkle 5.5s ease-in-out 2.9s infinite; }
   .sh-next-dot { animation: sh-pulse 2.6s ease-out infinite; }
 }
+@keyframes sh-photo-settle { from { opacity: .4; scale: 1.04; } to { opacity: 1; scale: 1; } }
 @keyframes sh-window-rise { from { opacity: 0; translate: 0 11vh; } to { opacity: 1; translate: 0 0; } }
 @keyframes sh-window-settle { from { scale: 1.16; } to { scale: 1; } }
 @keyframes sh-line-rise { from { translate: 0 112%; } to { translate: 0 0; } }
 @keyframes sh-fade-up { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
-@keyframes sh-star-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes sh-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sh-pulse { 0% { box-shadow: 0 0 0 0 rgba(236,217,168,.5); } 70%, 100% { box-shadow: 0 0 0 11px rgba(236,217,168,0); } }
 
 /* ── Inner pages open on the same night canvas, with one window ── */
@@ -150,16 +132,32 @@
 .sh-visit-photo::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(180deg, rgba(11,36,30,0), rgba(11,36,30,.7)); }
 .sh-visit-photo figcaption { position: absolute; z-index: 1; left: clamp(18px, 2.6vw, 34px); bottom: clamp(16px, 2.2vw, 28px); font: 400 clamp(1.05rem, 1.9vw, 1.6rem)/1.2 var(--sh-serif); letter-spacing: -.015em; color: #fbf6e9; }
 
-/* ── Life at Springhill: a ribbon of photos that glides as you scroll ── */
+/* ── Life at Springhill: a row of photos that drifts slowly by itself ──
+   Still and swipeable by default. components/PhotoRibbon.tsx adds .is-drifting once it is moving it. */
 .sh-life { overflow: hidden; }
 .sh-life .sh-heading { margin-bottom: clamp(34px, 4.4vw, 56px); }
-.sh-ribbon { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.sh-ribbon { --ribbon-gap: clamp(12px, 1.4vw, 20px); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
 .sh-ribbon::-webkit-scrollbar { display: none; }
-.sh-ribbon.is-armed { overflow: hidden; }
-.sh-ribbon-track { display: flex; align-items: flex-end; gap: clamp(12px, 1.4vw, 20px); width: max-content; margin: 0; padding: 0 max(36px, calc((100vw - 1176px) / 2)); list-style: none; will-change: transform; }
-.sh-ribbon-track li { position: relative; flex: none; width: clamp(214px, 23.5vw, 348px); aspect-ratio: 3 / 4.3; overflow: hidden; border-radius: 999px 999px 3px 3px; background: #1d4a3d; }
-.sh-ribbon-track li:nth-child(even) { aspect-ratio: 3 / 3.55; border-radius: 3px; }
+.sh-ribbon-track { display: flex; align-items: flex-end; width: max-content; margin: 0; padding: 0 max(36px, calc((100vw - 1176px) / 2)); list-style: none; }
+.sh-ribbon-track li { position: relative; flex: none; width: clamp(214px, 23.5vw, 348px); margin-right: var(--ribbon-gap); aspect-ratio: 3 / 3.55; overflow: hidden; border-radius: 3px; background: #1d4a3d; }
+.sh-ribbon-track li.is-arched { aspect-ratio: 3 / 4.3; border-radius: 999px 999px 3px 3px; }
+.sh-ribbon-track li:last-child { margin-right: 0; }
 .sh-ribbon-track img { filter: saturate(.92); }
+/* Drifting: the row is repeated and slides as one piece, so it has no start and no end.
+   Every photo keeps its gap, which makes each repeat exactly as wide as the one before. */
+.sh-ribbon.is-drifting { overflow: hidden; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.sh-ribbon.is-drifting.is-held { cursor: grabbing; }
+.sh-ribbon.is-drifting .sh-ribbon-track { padding: 0; will-change: transform; }
+.sh-ribbon.is-drifting .sh-ribbon-track li:last-child { margin-right: var(--ribbon-gap); }
+.sh-ribbon.is-drifting img { pointer-events: none; -webkit-user-drag: none; }
+.sh-ribbon-controls { display: flex; justify-content: flex-end; margin-top: clamp(14px, 1.8vw, 22px); }
+.sh-ribbon-toggle { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; padding: 0 2px; border: 0; background: none; color: rgba(236,217,168,.9); font: 500 14px/1 var(--font-inter, Arial), Arial, sans-serif; cursor: pointer; transition: color .2s ease; }
+.sh-ribbon-toggle:hover { color: #fbf6e9; }
+.sh-ribbon-toggle:focus-visible { outline: 3px solid var(--sh-candle); outline-offset: 5px; border-radius: 22px; }
+.sh-ribbon-toggle [data-icon] { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid currentColor; border-radius: 50%; }
+.sh-ribbon-toggle [data-icon]::before { content: ''; display: block; }
+.sh-ribbon-toggle [data-icon='pause']::before { width: 9px; height: 11px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; box-sizing: border-box; }
+.sh-ribbon-toggle [data-icon='play']::before { margin-left: 3px; border: 6px solid transparent; border-left: 9px solid currentColor; border-right: 0; }
 
 /* ── Messages and what is coming up ── */
 .sh-week-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(40px, 6.5vw, 104px); align-items: start; }
@@ -192,29 +190,26 @@
 }
 @media (max-width: 759px) {
   .sh-stage { padding-bottom: 26px; }
-  .sh-stage-windows { grid-template-columns: 1fr; top: calc(var(--sh-stage-top) + 6px); width: calc(100% - 20px); }
-  .spc-site--christmas .sh-stage-windows { top: calc(var(--sh-stage-top) + 34px); }
-  .sh-window--worship, .sh-window--praise { display: none; }
-  .sh-window::after { inset: 9px 9px 0; }
-  .sh-stage-scrim { background: linear-gradient(180deg, rgba(6,20,15,.6) 0, rgba(6,20,15,.14) 15%, rgba(6,20,15,.02) 30%, rgba(6,20,15,.3) 46%, rgba(6,20,15,.86) 66%, rgba(6,20,15,.97) 84%, var(--sh-night) 100%); }
   .sh-stage-title { font-size: clamp(2.75rem, 13.2vw, 4.6rem); line-height: .93; }
   .sh-stage-foot p { font-size: 15.5px; line-height: 1.55; }
   .sh-stage .sh-btn { flex: 1 1 0; min-height: 52px; padding: 15px 12px; white-space: nowrap; }
   .sh-next { font-size: 13px; gap: 0 9px; padding: 8px 16px 8px 13px; border-radius: 22px; }
   .sh-next strong { font-size: 1.45em; }
-  /* The pause control moves to the empty corner beside the window's shoulder. For that the
-     content block must not be a positioning context, so its parallax is dropped on phones. */
-  .sh-stage-content { position: static; transform: none; }
-  .sh-stage-foot { animation-name: sh-fade; }
-  .sh-stage-toggle { position: absolute; top: calc(var(--sh-stage-top) + 12px); right: 12px; width: 40px; height: 40px; margin: 0; }
   .sh-times-next { transform: translateY(-.2em); font-size: 11.5px; padding: 5px 9px 4px; }
   .sh-week-days > li { grid-template-columns: 1fr; gap: 12px; padding: 18px 0 20px; }
   .sh-week-date strong { font-size: 2.7rem; }
   .sh-week-player iframe { height: 330px; }
-  .sh-ribbon-track { padding: 0 20px; }
+  .sh-ribbon-track { padding: 0 22px; }
   .sh-ribbon-track li { width: 62vw; }
 }
+/* Tall screens (phones, upright tablets, narrow windows): the whole photo sits in the upper part
+   of the screen, below the menu, and melts into the green beneath it.
+   Keep in step with TALL_SCREEN in HomeStage.tsx. 104.6vw is the photo's own height at full width. */
+@media (max-width: 759px), (max-aspect-ratio: 6/5) {
+  .sh-stage-photo { inset: var(--sh-stage-top) 0 auto; height: min(70vh, 104.6vw); height: min(70svh, 104.6vw); -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.7) 0, #000 8%, #000 50%, rgba(0,0,0,.36) 66%, transparent 79%); mask-image: linear-gradient(180deg, rgba(0,0,0,.7) 0, #000 8%, #000 50%, rgba(0,0,0,.36) 66%, transparent 79%); }
+  .sh-stage-photo img { object-position: 50% 0; }
+  .sh-stage-scrim { background: linear-gradient(180deg, rgba(6,20,15,0) 0, rgba(6,20,15,0) 36%, rgba(6,20,15,.5) 52%, rgba(6,20,15,.86) 66%, var(--sh-night) 82%); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .sh-window, .sh-stage-content { transform: none; opacity: 1; }
   .sh-say [data-word] { opacity: 1 !important; }
 }

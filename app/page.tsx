@@ -22,7 +22,6 @@ export default function HomePage() {
   return (
     <div className={christmas ? 'spc-site spc-site--christmas' : 'spc-site'}>
       <HomeStage
-        christmas={christmas}
         lines={christmas ? ['O come, let us', 'adore Him.'] : ['There’s a place', 'for you here.']}
         description={christmas
           ? 'This Christmas, there’s a place for you at Springhill. Come worship with our church family and celebrate the birth of Jesus Christ.'
@@ -51,7 +50,7 @@ export default function HomePage() {
             <Link href="/about" className="sh-link">Our story <span aria-hidden="true">→</span></Link>
           </Prose>
           <div className="sh-welcome-photos">
-            <ArchPhoto src="/photography/2026/worship-together.webp" alt="The Springhill congregation worshipping together" position="center 35%" />
+            <ArchPhoto src="/photography/2026/hands-raised.webp" alt="Two women worship side by side at Springhill, one with her hand lifted" position="center 18%" />
             <div className="sh-stamp"><strong>1935</strong><small>Established in faith</small></div>
           </div>
         </Split>
@@ -91,9 +90,10 @@ export default function HomePage() {
           { src: '/photography/2026/preaching-floor.webp', alt: 'Preaching during a Springhill service', position: 'center 30%' },
           { src: '/photography/2026/sanctuary-worship.webp', alt: 'Hands lifted in worship in the sanctuary', position: 'center 45%' },
           { src: '/photography/2026/praise.webp', alt: 'Leading praise during a service', position: 'center 20%' },
-          { src: '/photography/2026/hands-raised.webp', alt: 'Hands raised in worship', position: 'center 20%' },
+          { src: '/photography/2026/guitar.webp', alt: 'Playing guitar during a service', position: '30% 25%' },
           { src: '/photography/2026/pulpit.webp', alt: 'Preaching from the pulpit', position: 'center 15%' },
           { src: '/photography/2026/altar-worship.webp', alt: 'Worship at the front of the sanctuary', position: 'center 30%' },
+          { src: '/photography/2026/band.webp', alt: 'Singing with the band during worship', position: 'left center' },
         ]} />
       </section>
 
