@@ -12,7 +12,7 @@ const scriptures = [
 
 export default function PrayerPage() {
   return <div className="spc-subpage sh-page">
-    <PageHero eyebrow="Prayer & contact" title="We're here" accent="for you." description="Whether you need someone to pray with you, have a question, or want to reach Pastor Tommy Lee, we'd love to hear from you." image="/photography/spc-new-10.webp" imageAlt="Prayer at the altar at Springhill Pentecostal Church" position="center 40%" primary={{ text: 'Reach out to us', href: '#spc-contact-options' }} />
+    <PageHero eyebrow="Prayer & contact" title="We're here" accent="for you." description="Whether you need someone to pray with you, have a question, or want to reach Pastor Tommy Lee, we'd love to hear from you." image="/photography/2026/prayer-pew.webp" imageAlt="Praying together at Springhill Pentecostal Church" position="center 35%" primary={{ text: 'Reach out to us', href: '#spc-contact-options' }} />
 
     <Section id="spc-contact-options">
       <Heading center eyebrow="Reach out" title="How can" accent="we help?" lede="Choose an option to send a message or request prayer. Please share only what you are comfortable sending through an online form." />

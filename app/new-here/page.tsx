@@ -13,7 +13,7 @@ const expect = [
 
 export default function NewHerePage() {
   return <div className="spc-subpage sh-page">
-    <PageHero eyebrow="Your first Sunday starts here" title="You're welcome" accent="here." description="You don't need to have it all figured out before walking through our doors. Come as you are. We'd love to meet you." image="/photography/spc-new-06.webp" imageAlt="Worship with hands raised at Springhill" position="center 30%" primary={{ text: 'Get directions', href: mapsUrl }} secondary={{ text: 'What to expect', href: '#what-to-expect' }} />
+    <PageHero eyebrow="Your first Sunday starts here" title="You're welcome" accent="here." description="You don't need to have it all figured out before walking through our doors. Come as you are. We'd love to meet you." image="/photography/2026/hands-raised.webp" imageAlt="Worship with hands raised at Springhill" position="center 38%" primary={{ text: 'Get directions', href: mapsUrl }} secondary={{ text: 'What to expect', href: '#what-to-expect' }} />
     <ServiceTimes />
 
     <Section id="what-to-expect">
@@ -22,7 +22,7 @@ export default function NewHerePage() {
           <Heading eyebrow="Your first visit" title="Here's what" accent="to expect." lede="Visiting somewhere new can feel uncertain. We want your first visit to feel like coming home. No registration is needed." />
           <Lines items={expect} />
         </div>
-        <ArchPhoto src="/photography/spc-new-04.webp" alt="Ministry and prayer during a service at Springhill" position="center 35%" caption="Welcome to Springhill" />
+        <ArchPhoto src="/photography/2026/preaching.webp" alt="Preaching during a service at Springhill" position="center 30%" caption="Welcome to Springhill" />
       </Split>
     </Section>
 

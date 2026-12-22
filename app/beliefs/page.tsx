@@ -20,7 +20,7 @@ const beliefs = [
 
 export default function BeliefsPage() {
   return <div className="spc-subpage sh-page">
-    <PageHero eyebrow="What we believe" title="Faith built on" accent="the Word." description="Our beliefs are rooted in Scripture and the foundational truths of Apostolic Pentecostal faith." image="/church12.jpg" imageAlt="Spirit-filled worship at Springhill Pentecostal Church" position="center 25%" primary={{ text: 'Read our statement of faith', href: '#statement-of-faith' }} secondary={{ text: 'Ask us a question', href: '/prayer' }} />
+    <PageHero eyebrow="What we believe" title="Faith built on" accent="the Word." description="Our beliefs are rooted in Scripture and the foundational truths of Apostolic Pentecostal faith." image="/photography/2026/prayer-circle.webp" imageAlt="Men praying together at Springhill Pentecostal Church" position="center 14%" primary={{ text: 'Read our statement of faith', href: '#statement-of-faith' }} secondary={{ text: 'Ask us a question', href: '/prayer' }} />
 
     <Section>
       <Heading eyebrow="Our foundation" title="Jesus Christ is" accent="the center." />

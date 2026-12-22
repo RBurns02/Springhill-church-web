@@ -14,7 +14,7 @@ const uses = [
 
 export default function GivePage() {
   return <div className="spc-subpage sh-page">
-    <PageHero eyebrow="Giving & generosity" title="Giving is an act" accent="of worship." description="We give because we believe in what God is doing through His church, in Wesson and beyond." image="/church12.jpg" imageAlt="Worship service at Springhill Pentecostal Church" position="center 25%" primary={{ text: 'Give online', href: GIVE_URL }} secondary={{ text: 'Other ways to give', href: '#ways-to-give' }} />
+    <PageHero eyebrow="Giving & generosity" title="Giving is an act" accent="of worship." description="We give because we believe in what God is doing through His church, in Wesson and beyond." image="/photography/2026/piano.webp" imageAlt="Music ministry at Springhill Pentecostal Church" position="center 6%" primary={{ text: 'Give online', href: GIVE_URL }} secondary={{ text: 'Other ways to give', href: '#ways-to-give' }} />
 
     <Section>
       <Split>
@@ -25,7 +25,7 @@ export default function GivePage() {
           <p>We are thankful for everyone who supports the ministry and helps us serve our community with the love of Christ.</p>
           <Link href="/prayer" className="sh-link">Questions about giving? <span aria-hidden="true">→</span></Link>
         </Prose>
-        <ArchPhoto src="/photography/spc-new-02.webp" alt="Church members gathered during a service at Springhill" position="center 30%" />
+        <ArchPhoto src="/photography/2026/sanctuary-worship.webp" alt="Worship in the sanctuary at Springhill" position="center 45%" />
       </Split>
     </Section>
 

@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: 'Events & Calendar | Springhill Pente
 export default function EventsPage() {
   const upcoming = getUpcomingEvents();
   return <div className="spc-subpage sh-page">
-    <PageHero eyebrow="Gather with us" title="Life happens" accent="together." description="From weekly services to special gatherings, there's always a place for you at Springhill." image="/church1.png" imageAlt="The Springhill church family worshipping together" position="center 30%" primary={{ text: 'View the calendar', href: '#spc-calendar' }} secondary={{ text: 'Plan your visit', href: '/new-here' }} />
+    <PageHero eyebrow="Gather with us" title="Life happens" accent="together." description="From weekly services to special gatherings, there's always a place for you at Springhill." image="/photography/2026/altar-worship.webp" imageAlt="The Springhill church family worshipping together" position="center 35%" primary={{ text: 'View the calendar', href: '#spc-calendar' }} secondary={{ text: 'Plan your visit', href: '/new-here' }} />
     <ServiceTimes />
 
     <Section id="spc-upcoming" tone="ivory">

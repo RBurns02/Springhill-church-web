@@ -65,7 +65,7 @@ export default function HomePage() {
             <Link href="/about" className="sh-link">Our story <span aria-hidden="true">→</span></Link>
           </Prose>
           <div className="sh-welcome-photos">
-            <ArchPhoto src="/photography/spc-new-06.webp" alt="Three men worshipping with hands raised at Springhill" position="center 30%" />
+            <ArchPhoto src="/photography/2026/worship-together.webp" alt="The Springhill congregation worshipping together" position="center 35%" />
             <div className="sh-stamp"><strong>1935</strong><small>Established in faith</small></div>
           </div>
         </Split>

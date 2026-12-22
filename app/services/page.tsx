@@ -7,7 +7,7 @@ const player = 'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/sp
 
 export default function MessagesPage() {
   return <div className="spc-subpage sh-page">
-    <PageHero eyebrow="From the pulpit" title="Let the Word" accent="go with you." description="At home, on the road, or catching up on a service you missed: listen to Biblical preaching from Springhill." image="/church5.jpg" imageAlt="Preaching at Springhill Pentecostal Church" position="center 22%" primary={{ text: 'Listen to sermons', href: '#spc-sermons' }} secondary={{ text: 'Visit us in person', href: '/new-here' }} />
+    <PageHero eyebrow="From the pulpit" title="Let the Word" accent="go with you." description="At home, on the road, or catching up on a service you missed: listen to Biblical preaching from Springhill." image="/photography/2026/pulpit.webp" imageAlt="Preaching at Springhill Pentecostal Church" position="center 12%" primary={{ text: 'Listen to sermons', href: '#spc-sermons' }} secondary={{ text: 'Visit us in person', href: '/new-here' }} />
 
     <Section id="spc-sermons" tone="ivory">
       <Heading eyebrow="Listen anytime" title="Recent" accent="messages." lede="Browse and play Springhill's published sermons below, provided by SoundCloud." />

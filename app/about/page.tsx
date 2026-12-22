@@ -24,7 +24,7 @@ export default function AboutPage() {
           <p>What started as a gathering of believers hungry for God has grown into a community rooted in Apostolic truth and deep love for one another. The same message of Jesus Christ continues today.</p>
           <Link href="/beliefs" className="sh-link">Read what we believe <span aria-hidden="true">→</span></Link>
         </Prose>
-        <ArchPhoto src="/church8.jpg" alt="Springhill congregation worshipping together" position="35% center" caption="Worship at Springhill · Wesson, Mississippi" />
+        <ArchPhoto src="/photography/2026/praying-together.webp" alt="Church members praying together at Springhill" position="center 40%" caption="Worship at Springhill · Wesson, Mississippi" />
       </Split>
     </Section>
 
