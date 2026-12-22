@@ -50,7 +50,7 @@ export default function HomePage() {
         </div>
         <div className="spc-hero-photo spc-logo-hero">
           {christmas && <ChristmasWreath />}
-          <Image className="spc-hero-logo-image" src="/logo-gold.png" alt="Springhill Pentecostal Church logo" fill priority sizes="(max-width: 720px) 100vw, 48vw" />
+          <Image className="spc-hero-logo-image" src="/logo-gold-transparent.png" alt="Springhill Pentecostal Church logo" fill priority sizes="(max-width: 720px) 100vw, 48vw" />
           <p className="spc-logo-hero-eyebrow">Springhill Pentecostal Church · Wesson, Mississippi</p>
           <p className="spc-logo-hero-footnote">Rooted in faith since 1935</p>
         </div>
