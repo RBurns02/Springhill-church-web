@@ -53,14 +53,6 @@ export default function GivePage() {
       </Split>
     </Section>
 
-    <Section tone="ivory">
-      <Heading eyebrow="From Scripture" title="What the Bible says" accent="about giving." />
-      <div className="sh-verses">
-        <blockquote className="sh-verse spc-reveal"><p>“Bring ye all the tithes into the storehouse, that there may be meat in mine house, and prove me now herewith, saith the LORD of hosts, if I will not open you the windows of heaven, and pour you out a blessing.”</p><cite>Malachi 3:10</cite></blockquote>
-        <blockquote className="sh-verse spc-reveal"><p>“Honour the LORD with thy substance, and with the firstfruits of all thine increase: So shall thy barns be filled with plenty.”</p><cite>Proverbs 3:9–10</cite></blockquote>
-      </div>
-    </Section>
-
     <Quote cite="2 Corinthians 9:7">“Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.”</Quote>
     <Cta eyebrow="Questions?" title="We're happy to help." description="Questions about giving or reaching the church office? Please get in touch." primary={{ text: 'Contact us', href: '/prayer' }} />
   </div>;

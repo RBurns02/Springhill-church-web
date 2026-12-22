@@ -2,8 +2,7 @@ import { notFound, redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getEventBySlug, events, isUpcomingEvent } from '@/lib/events';
-import { SpcSectionHeading, SpcImage, spcMapsUrl } from '@/components/SpcPageKit';
-import { PageHero, Cta } from '@/components/Heritage';
+import { PageHero, Cta, Section, Split, Heading, Prose, Lines, ArchPhoto, mapsUrl } from '@/components/Heritage';
 
 export const dynamic = 'force-dynamic';
 export async function generateStaticParams() { return events.map(event => ({ slug: event.slug })); }
@@ -17,11 +16,35 @@ export default function EventDetailPage({ params }: { params: { slug: string } }
   if (!event) notFound();
   if (!isUpcomingEvent(event)) redirect('/events');
   if (event.detailsUrl) redirect(event.detailsUrl);
-  const themeLabel = event.theme === 'outdoor' ? 'Gathering outdoors' : event.theme === 'anniversary' ? 'A time to celebrate' : event.theme === 'fathersday' ? 'Special Sunday service' : 'Church family event';
   return <div className="spc-subpage sh-page">
     <PageHero eyebrow={`${event.fullDate} · ${event.time}`} title={event.title} description={event.tagline || event.description} image={event.speakerImage ? undefined : '/church8.jpg'} imageAlt="Springhill Pentecostal Church congregation" primary={{ text: 'Event details', href: '#spc-event-detail' }} secondary={{ text: 'See all events', href: '/events' }} />
-    <section className="spc-sub-section" id="spc-event-detail"><div className="spc-container spc-event-detail-grid"><div><SpcSectionHeading eyebrow="You're invited" title="About this event." description={event.description}/><div className="spc-sub-copy"><p>{event.body}</p></div>{event.highlights && event.highlights.length>0 && <><h3 style={{fontFamily:'Georgia,serif',fontSize:29,margin:'32px 0 8px'}}>What to know</h3><ul className="spc-event-highlights">{event.highlights.map((highlight,i)=><li key={i}>{highlight}</li>)}</ul></>}</div><aside className="spc-event-detail-aside"><p className="spc-eyebrow spc-eyebrow--green">At a glance</p><dl><dt>When</dt><dd>{event.fullDate}</dd><dt>Time</dt><dd>{event.time}</dd>{event.location && <><dt>Where</dt><dd>{event.location}</dd></>}{event.speaker && <><dt>Speaker</dt><dd>{event.speaker}</dd></>}{event.rescheduled && <><dt>Important update</dt><dd>Rescheduled</dd></>}</dl><a href={`/api/calendar/${event.slug}`} download={`${event.slug}.ics`} className="spc-button spc-button--green" style={{width:'100%'}}>Add to Calendar</a><div style={{marginTop:20,display:'flex',flexDirection:'column',gap:10}}><a href="https://maps.apple.com/?q=1090+Springhill+Road+Wesson+MS+39191" target="_blank" rel="noopener noreferrer" className="spc-text-link">Apple Maps ↗</a><a href={spcMapsUrl} target="_blank" rel="noopener noreferrer" className="spc-text-link">Google Maps ↗</a></div></aside></div></section>
-    <section className="spc-sub-section spc-sub-section--sand"><div className="spc-container spc-sub-2col"><div className="spc-sub-copy"><p className="spc-eyebrow spc-eyebrow--green">Find us</p><h2>You're always welcome at Springhill.</h2><p>Springhill Pentecostal Church<br/>1090 Springhill Road<br/>Wesson, MS 39191</p><Link href="/new-here" className="spc-text-link">Plan your visit <span aria-hidden="true">→</span></Link></div>{!event.speakerImage && <SpcImage src="/church-exterior.png" alt="Exterior of Springhill Pentecostal Church" />}</div></section>
+    <Section id="spc-event-detail">
+      <Split>
+        <div>
+          <Heading eyebrow="You're invited" title="About this" accent="event." lede={event.description} />
+          <Prose><p>{event.body}</p></Prose>
+          {event.highlights && event.highlights.length > 0 && <Lines items={event.highlights.map((h, i) => ({ title: `0${i + 1}`, copy: h }))} />}
+        </div>
+        <aside className="sh-panel spc-reveal">
+          <p className="sh-eyebrow sh-eyebrow--light">At a glance</p>
+          <h3>{event.fullDate}</h3>
+          <p><strong>{event.time}</strong>{event.location && <><br />{event.location}</>}{event.speaker && <><br />Speaker: {event.speaker}</>}{event.rescheduled && <><br />This event has been rescheduled.</>}</p>
+          <a href={`/api/calendar/${event.slug}`} download={`${event.slug}.ics`} className="sh-btn sh-btn--gold">Add to calendar <span aria-hidden="true">↓</span></a>
+          <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="sh-link">Get directions <span aria-hidden="true">↗</span></a>
+        </aside>
+      </Split>
+    </Section>
+    <Section tone="sand">
+      <Split flip>
+        <Prose>
+          <p className="sh-eyebrow">Find us</p>
+          <h2>You&apos;re always welcome <em>at Springhill.</em></h2>
+          <p><strong>Springhill Pentecostal Church</strong><br />1090 Springhill Road<br />Wesson, MS 39191</p>
+          <Link href="/new-here" className="sh-link">Plan your visit <span aria-hidden="true">→</span></Link>
+        </Prose>
+        <ArchPhoto src={event.speakerImage ?? '/church-exterior.png'} alt={event.speakerImage ? (event.speaker ?? 'Guest speaker') : 'Exterior of Springhill Pentecostal Church'} position={event.speakerImage ? 'center 20%' : '32% center'} caption={event.speakerImage ? event.speaker : '1090 Springhill Road'} />
+      </Split>
+    </Section>
     <Cta eyebrow="We'd love to see you there" title="Come be part of the family." description="Have a question about this gathering? We're happy to help." primary={{ text: 'Contact us', href: '/prayer' }} secondary={{ text: 'All events', href: '/events' }} />
   </div>;
 }

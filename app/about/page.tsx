@@ -46,14 +46,6 @@ export default function AboutPage() {
       </Split>
     </Section>
 
-    <Section tone="forest">
-      <Heading light eyebrow="The Apostolic message" title="What we" accent="preach." lede="We are a Oneness Pentecostal church. We preach the new birth as recorded in the book of Acts." />
-      <div className="sh-steps">
-        {[{ title: 'Repentance', ref: 'Luke 24:47 · Acts 2:38' }, { title: 'Baptism in Jesus’ name', ref: 'Acts 2:38 · Acts 19:5' }, { title: 'The Holy Ghost', ref: 'Acts 2:4 · Acts 2:38' }].map((v, i) => <div className="sh-step spc-reveal" key={v.title}><span aria-hidden="true">0{i + 1}</span><h3>{v.title}</h3><p>{v.ref}</p></div>)}
-      </div>
-      <div className="sh-center-action"><Link href="/beliefs" className="sh-btn sh-btn--ghost-light">Our full statement of faith <span aria-hidden="true">→</span></Link></div>
-    </Section>
-
     <Quote cite="Acts 2:42">“And they continued stedfastly in the apostles' doctrine and fellowship, and in breaking of bread, and in prayers.”</Quote>
     <Cta eyebrow="You're invited" title="Come be part of the family." description="Join us for a service, bring a friend, or get in touch first. We'd be glad to meet you." primary={{ text: 'Plan your visit', href: '/new-here' }} secondary={{ text: 'Contact us', href: '/prayer' }} />
   </div>;

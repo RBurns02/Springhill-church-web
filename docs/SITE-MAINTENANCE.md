@@ -43,5 +43,5 @@ This checklist is for future updates to the live church website.
 - Pages are built from the shared pieces in `components/Heritage.tsx` (`PageHero`, `Section`, `Heading`, `Split`, `ArchPhoto`, `Cards`, `Lines`, `Quote`, `Cta`, `Faq`, `ServiceTimes`). Their styles are the `sh-*` classes in `app/spc-heritage.css`.
 - Service times are written once in `ServiceTimes` (and in the footer). Change them there so every page agrees.
 - Headings use Fraunces, loaded in `app/layout.tsx`. Colours are the `--sh-*` variables at the top of `spc-heritage.css`.
-- The older `spc-*` stylesheets still style the home hero, calendar, forms, photo slider and BLAST pages. `components/SpcPageKit.tsx` is only used by the event detail page.
+- The older `spc-*` stylesheets still style the home hero, calendar, forms, photo slider and BLAST pages. Church photos live in `public/photography/2026/`. The link preview image is `public/og-springhill.png`.
 - Belief statements in `app/beliefs/page.tsx` are the church's own wording. Do not rewrite them.
