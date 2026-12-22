@@ -47,8 +47,15 @@ export default function HomeStage({ lines, description, primary, secondary, chri
           video.setAttribute('src', src);
         }
         video.muted = true;
-        if (onScreen && !stopped.current) video.play().catch(() => {});
-        else video.pause();
+        if (onScreen && !stopped.current) {
+          video.play().catch((error: unknown) => {
+            // The browser will not start footage by itself (an iPhone in Low Power Mode, for one).
+            // Keep the still photos and offer Play, which works because a tap is allowed to start it.
+            if ((error as { name?: string } | null)?.name !== 'NotAllowedError' || stopped.current) return;
+            stopped.current = true;
+            setPaused(true);
+          });
+        } else video.pause();
       }
     };
 
