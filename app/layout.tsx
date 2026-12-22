@@ -26,11 +26,11 @@ export const metadata: Metadata = {
     title: 'Springhill Pentecostal Church',
     description: 'A Spirit-filled community in Wesson, MS. Everyone is welcome.',
     type: 'website',
-    images: [{ url: '/og-logo.png', width: 1200, height: 630, alt: 'Springhill Pentecostal Church – SPC Wesson, MS Est. 1935' }],
+    images: [{ url: '/og-springhill.png', width: 1200, height: 630, alt: 'Springhill Pentecostal Church – SPC Wesson, MS Est. 1935' }],
   },
   twitter: {
     card: 'summary_large_image', title: 'Springhill Pentecostal Church',
-    description: 'A Spirit-filled community in Wesson, MS. Everyone is welcome.', images: ['/og-logo.png'],
+    description: 'A Spirit-filled community in Wesson, MS. Everyone is welcome.', images: ['/og-springhill.png'],
   },
 };
 
@@ -38,8 +38,8 @@ const schema = {
   '@context': 'https://schema.org', '@type': 'Church',
   name: 'Springhill Pentecostal Church',
   url: 'https://www.spcwesson.com',
-  logo: 'https://www.spcwesson.com/og-logo.png',
-  image: 'https://www.spcwesson.com/og-logo.png',
+  logo: 'https://www.spcwesson.com/og-springhill.png',
+  image: 'https://www.spcwesson.com/og-springhill.png',
   description: 'A Spirit-filled Apostolic Pentecostal church in Wesson, MS. Join us for worship, Biblical teaching, and fellowship.',
   address: {
     '@type': 'PostalAddress', streetAddress: '1090 Springhill Road',

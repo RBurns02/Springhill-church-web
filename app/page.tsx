@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import PhotoSlider from '@/components/PhotoSlider';
 import { ArchPhoto, Cards, Cta, Heading, Prose, Section, ServiceTimes, Split } from '@/components/Heritage';
 import BlastHomeFeature from '@/components/BlastHomeFeature';
 import { getUpcomingEvents } from '@/lib/events';
@@ -83,15 +82,22 @@ export default function HomePage() {
 
       <BlastHomeFeature />
 
-      <section className="spc-life" aria-labelledby="spc-life-heading">
-        <div className="spc-container">
-          <div className="spc-life-head spc-reveal">
-            <div><p className="spc-eyebrow spc-eyebrow--gold">A glimpse inside</p><h2 id="spc-life-heading" className="spc-section-title">Life at Springhill.</h2></div>
-            <p>These are real moments from our church family. This is what a place to belong looks like.</p>
-          </div>
-          <PhotoSlider />
+      <Section tone="forest" label="Life at Springhill">
+        <Heading light eyebrow="A glimpse inside" title="Life at" accent="Springhill." lede="Real moments from our church family. This is what a place to belong looks like." />
+        <div className="sh-gallery">
+          {[
+            { src: '/photography/2026/worship-altar.webp', alt: 'Worship at the altar with hands raised', caption: 'Gathered in His presence', position: 'center 20%' },
+            { src: '/photography/2026/singers.webp', alt: 'Singers leading worship at Springhill', caption: 'Heartfelt music', position: 'center 15%' },
+            { src: '/photography/2026/preaching-floor.webp', alt: 'Preaching during a Springhill service', caption: 'The Word preached', position: 'center 30%' },
+            { src: '/photography/2026/praise.webp', alt: 'Leading praise during a service', caption: 'Lifting up praise', position: 'center 20%' },
+          ].map(photo => (
+            <figure className="sh-gallery-item spc-reveal" key={photo.src}>
+              <div><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 820px) 50vw, 280px" style={{ objectFit: 'cover', objectPosition: photo.position }} /></div>
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))}
         </div>
-      </section>
+      </Section>
 
       <Section label="Our pastor">
         <Split flip>

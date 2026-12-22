@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PageHero, Section, Heading, Cards, Quote, Cta } from '@/components/Heritage';
+import { PageHero, Section, Heading, Quote, Cta } from '@/components/Heritage';
 
 export const metadata: Metadata = { title: 'Messages & Sermons | Springhill Pentecostal Church', description: 'Hear recent preaching and Biblical teaching from Springhill Pentecostal Church in Wesson, Mississippi, on SoundCloud.' };
 
@@ -16,15 +16,6 @@ export default function MessagesPage() {
     </Section>
 
     <Quote cite="Romans 10:17">“So then faith cometh by hearing, and hearing by the word of God.”</Quote>
-
-    <Section>
-      <Heading eyebrow="Every week" title="More than" accent="a recording." lede="The sermons online are an extension of the worship and fellowship we share together." />
-      <Cards columns={3} items={[
-        { title: 'Faithful preaching', copy: 'Messages centered on Scripture and the Apostolic faith.' },
-        { title: 'Listen wherever you are', copy: 'Stream from a phone, tablet, or computer through SoundCloud.' },
-        { title: 'Come experience it', copy: 'Join us in person for worship, prayer, and the Word.' },
-      ]} />
-    </Section>
 
     <Cta eyebrow="Join us this Sunday" title="There's nothing like being in the room." description="Sunday services begin at 10:00 AM and 6:00 PM, except the first Sunday of the month at 2:00 PM only." primary={{ text: 'Plan your visit', href: '/new-here' }} secondary={{ text: 'Send a prayer request', href: '/prayer' }} />
   </div>;

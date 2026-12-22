@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { SpcQuote, SpcSectionCta } from '@/components/SpcPageKit';
+import { Quote, Cta } from '@/components/Heritage';
 import './blast.css';
 
 export const metadata: Metadata = {
@@ -124,7 +124,7 @@ const story = [
 ];
 
 export default function BlastPage() {
-  return <div className="spc-subpage blast-page">
+  return <div className="spc-subpage sh-page blast-page">
     <section className="blast-hero">
       <div className="spc-container blast-hero-inner">
         <div className="blast-hero-copy">
@@ -215,7 +215,7 @@ export default function BlastPage() {
       </div>
     </section>
 
-    <SpcQuote cite="Jonah 2:9">“Salvation is of the LORD.”</SpcQuote>
-    <SpcSectionCta eyebrow="Bring the family" title="Your child's next adventure starts here." description="We'd love to welcome your family at BLAST. Check the upcoming date, then come as you are." primary={{text:'See BLAST dates',href:'/events'}} secondary={{text:'Contact Springhill',href:'/prayer'}} />
+    <Quote cite="Jonah 2:9">“Salvation is of the LORD.”</Quote>
+    <Cta eyebrow="Bring the family" title="Your child's next adventure starts here." description="We'd love to welcome your family at BLAST. Check the upcoming date, then come as you are." primary={{text:'See BLAST dates',href:'/events'}} secondary={{text:'Contact Springhill',href:'/prayer'}} />
   </div>;
 }
