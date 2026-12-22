@@ -127,3 +127,46 @@
   .spc-site .spc-hero > .spc-logo-hero { order: -1; }
   .spc-site .spc-hero > .spc-hero-copy { order: 0; }
 }
+
+/* Unified home hero: one continuous canvas instead of a cream/green split. */
+.spc-site .spc-hero.spc-hero--unified {
+  position: relative; isolation: isolate; overflow: hidden;
+  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr);
+  background:
+    radial-gradient(ellipse 46% 62% at 74% 48%, rgba(74,117,99,.55) 0%, rgba(74,117,99,0) 100%),
+    linear-gradient(115deg, #0b241e 0%, #143a30 52%, #0e2b25 100%);
+  color: #f6f1e2;
+}
+.spc-hero--unified .spc-hero-copy { position: relative; z-index: 2; }
+.spc-hero--unified .spc-hero-copy .spc-eyebrow { color: #d9c08a; }
+.spc-hero--unified .spc-display { color: #f8f3e4; }
+.spc-hero--unified .spc-display em { color: #ecd39a; }
+.spc-hero--unified .spc-hero-description { color: #cfdccf; }
+.spc-hero--unified .spc-hero-footnote { color: #b4c7b8; }
+.spc-hero--unified .spc-button--green { background: #ecd9a8; color: #10302a; }
+.spc-hero--unified .spc-button--green:hover { background: #f6e8c2; color: #10302a; }
+.spc-hero--unified .spc-button--outline { color: #f6f1e2; border-color: rgba(246,241,226,.5); }
+.spc-hero--unified .spc-button--outline:hover { background: #f6f1e2; color: #10302a; border-color: #f6f1e2; }
+.spc-hero--unified a:focus-visible { outline-color: #f6e8c2; }
+/* No stacking context here: the logo's screen blend must reach the hero background. */
+.spc-hero--unified .spc-hero-photo.spc-logo-hero { background: none; overflow: visible; isolation: auto; z-index: auto; }
+.spc-hero--unified .spc-logo-hero::after { display: none; }
+.spc-hero--unified .spc-logo-hero-eyebrow, .spc-hero--unified .spc-logo-hero-footnote { display: none; }
+/* Keep the hero on the same 1176px measure as the rest of the page on wide screens. */
+@media (min-width: 1260px) {
+  .spc-site .spc-hero.spc-hero--unified { padding-inline: calc((100vw - 1176px) / 2); }
+  .spc-hero--unified .spc-hero-copy { padding-left: 0; padding-right: 40px; }
+  .spc-hero--unified .spc-hero-photo.spc-logo-hero > img.spc-hero-logo-image { padding: 70px 62px; }
+}
+@media (max-width: 720px) {
+  .spc-site .spc-hero.spc-hero--unified {
+    grid-template-columns: 1fr;
+    background:
+      radial-gradient(ellipse 80% 34% at 50% 22%, rgba(74,117,99,.55) 0%, rgba(74,117,99,0) 100%),
+      linear-gradient(180deg, #0e2b25 0%, #143a30 45%, #0b241e 100%);
+  }
+  .spc-hero--unified .spc-logo-hero { min-height: 350px; }
+  .spc-hero--unified .spc-hero-copy { padding-top: 14px; }
+}
+/* Outside the Christmas season the logo keeps its ring; hold it to a true circle. */
+.spc-hero--unified .spc-logo-hero::before { inset: auto; top: 50%; left: 50%; width: min(80%, 470px); aspect-ratio: 1; transform: translate(-50%,-50%); box-shadow: 0 0 0 30px rgba(224,204,141,.035); }

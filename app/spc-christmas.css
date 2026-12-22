@@ -1,0 +1,75 @@
+/* SPRINGHILL — Christmas season layer.
+   Header/footer rules key off html[data-season='christmas'] (set by date in app/layout.tsx).
+   Home-page rules key off .spc-site--christmas (set by date in app/page.tsx).
+   Nothing here applies outside the season; see lib/season.ts. */
+:root { --spc-cranberry: #5a1722; --spc-cranberry-deep: #47111a; --spc-berry: #a8323f; --spc-candle: #f1dba3; }
+
+/* Header: a quiet greeting and a single cranberry hairline */
+.spc-topline-season { display: none; }
+html[data-season='christmas'] .spc-topline-address { display: none; }
+html[data-season='christmas'] .spc-topline-season { display: block; color: var(--spc-candle); letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+html[data-season='christmas'] .spc-topline-season span { color: var(--spc-gold); margin-right: 9px; }
+html[data-season='christmas'] .spc-header { box-shadow: 0 1px 0 rgba(25,59,44,.12), inset 0 -2px 0 var(--spc-cranberry); }
+
+/* Footer greeting */
+.spc-footer-season { display: none; }
+html[data-season='christmas'] .spc-footer-season { display: block; text-align: center; padding: 0 0 46px; margin: -8px 0 0; }
+html[data-season='christmas'] .spc-static-footer .spc-footer-season p { font: italic 400 clamp(21px,2.4vw,28px)/1.4 var(--spc-font-serif); color: var(--spc-candle); }
+html[data-season='christmas'] .spc-static-footer .spc-footer-season small { display: block; margin-top: 9px; font-size: 10px; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; color: #a9bdaf; }
+html[data-season='christmas'] .spc-static-footer { border-top: 2px solid var(--spc-cranberry); }
+
+/* Hero copy */
+.spc-site--christmas .spc-hero-mark { width: 74px; height: 13px; background: linear-gradient(var(--spc-gold), var(--spc-gold)) left center / 49px 2px no-repeat; position: relative; }
+.spc-site--christmas .spc-hero-mark::after { content: '✦'; position: absolute; right: 0; top: 50%; transform: translateY(-52%); font-size: 13px; line-height: 1; color: var(--spc-gold); }
+.spc-site--christmas .spc-hero-footnote span { background: var(--spc-berry); }
+.spc-xmas-hero-verse { margin: 0 0 30px; padding-left: 17px; border-left: 2px solid var(--spc-gold); max-width: 455px; font: italic 400 16px/1.65 var(--spc-font-serif); color: #e4eadc; }
+.spc-xmas-hero-verse cite { display: block; margin-top: 7px; font: 750 10px/1.5 Arial, sans-serif; letter-spacing: .17em; text-transform: uppercase; color: #d9c08a; }
+.spc-site--christmas .spc-hero-description { margin-bottom: 24px; }
+
+/* Hero: night sky, wreath, star, fine snow across the whole canvas */
+.spc-site--christmas .spc-logo-hero::before { display: none; }
+.spc-site--christmas .spc-hero-photo.spc-logo-hero > img.spc-hero-logo-image { padding: clamp(84px,9.5vw,128px) clamp(70px,9vw,118px); }
+.spc-xmas-wreath { position: absolute; top: 50%; left: 50%; width: min(86%, 560px); aspect-ratio: 1; transform: translate(-50%,-50%); pointer-events: none; }
+.spc-xmas-wreath > svg:first-child { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 18px rgba(231,207,146,.1)); }
+.spc-xmas-star { position: absolute; top: -3.5%; left: 50%; width: 13%; transform: translateX(-50%); overflow: visible; }
+.spc-xmas-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.spc-xmas-snow i { position: absolute; inset: -400px 0 0; background-repeat: repeat; opacity: .5; }
+.spc-xmas-snow i:nth-child(1) { background-image: radial-gradient(circle, rgba(255,255,255,.85) 0 1.1px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.6) 0 .9px, transparent 1.4px); background-size: 190px 200px, 130px 200px; background-position: 20px 30px, 90px 140px; }
+.spc-xmas-snow i:nth-child(2) { background-image: radial-gradient(circle, rgba(246,227,174,.8) 0 1.4px, transparent 2px), radial-gradient(circle, rgba(255,255,255,.55) 0 1px, transparent 1.5px); background-size: 260px 400px, 170px 400px; background-position: 140px 70px, 40px 260px; opacity: .42; }
+.spc-xmas-snow i:nth-child(3) { background-image: radial-gradient(circle, rgba(255,255,255,.7) 0 1.8px, transparent 2.6px); background-size: 330px 400px; background-position: 250px 180px; opacity: .3; }
+@media (prefers-reduced-motion: no-preference) {
+  .spc-xmas-snow i:nth-child(1) { animation: spc-xmas-fall 26s linear infinite; }
+  .spc-xmas-snow i:nth-child(2) { animation: spc-xmas-fall 38s linear infinite; }
+  .spc-xmas-snow i:nth-child(3) { animation: spc-xmas-fall 52s linear infinite; }
+  .spc-xmas-star { animation: spc-xmas-twinkle 5.5s ease-in-out infinite; }
+}
+@keyframes spc-xmas-fall { to { transform: translateY(400px); } }
+@keyframes spc-xmas-twinkle { 0%,100% { opacity: .82; } 50% { opacity: 1; filter: drop-shadow(0 0 9px rgba(246,227,174,.55)); } }
+
+/* Schedule band: candlelight labels */
+.spc-site--christmas .spc-weekly { background: var(--spc-forest-deep); border-top: 1px solid rgba(217,192,138,.28); }
+.spc-site--christmas .spc-weekly-item span { color: #dcc48d; }
+
+/* Scripture band */
+.spc-xmas-verse { background: radial-gradient(ellipse at 50% 0%, #6b1d2a 0%, var(--spc-cranberry) 45%, var(--spc-cranberry-deep) 100%); color: #fbf3df; text-align: center; padding: 84px 0 80px; }
+.spc-xmas-verse-rule { display: flex; align-items: center; justify-content: center; gap: 16px; color: #d9c08a; margin-bottom: 30px; }
+.spc-xmas-verse-rule > span { font-size: 15px; line-height: 1; }
+.spc-xmas-sprig { width: 108px; height: 22px; }
+.spc-xmas-verse blockquote { margin: 0 auto; max-width: 860px; }
+.spc-xmas-verse blockquote p { font: 400 clamp(27px,3.5vw,46px)/1.28 var(--spc-font-serif); letter-spacing: -.03em; text-wrap: balance; }
+.spc-xmas-verse blockquote em { color: var(--spc-candle); }
+.spc-xmas-verse cite { display: block; margin-top: 24px; font: 750 11px/1.5 Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #d9c08a; }
+.spc-xmas-verse-note { margin: 22px auto 0; max-width: 520px; font-size: 14px; line-height: 1.75; color: #e9cfd0; }
+
+/* Closing prayer band picks up the cranberry hairline */
+.spc-site--christmas .spc-prayer::before { background: rgba(217,192,138,.3); }
+
+@media (max-width: 720px) {
+  html[data-season='christmas'] .spc-topline .spc-container { justify-content: center; }
+  html[data-season='christmas'] .spc-topline-season { font-size: 9px; letter-spacing: .12em; }
+  .spc-site--christmas .spc-hero-photo.spc-logo-hero > img.spc-hero-logo-image { padding: 84px 76px; }
+  .spc-xmas-wreath { width: min(80%, 345px); }
+  .spc-xmas-verse { padding: 62px 0 58px; }
+  .spc-xmas-sprig { width: 74px; }
+  .spc-xmas-hero-verse { font-size: 15px; }
+}
