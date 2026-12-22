@@ -4,6 +4,8 @@ import Image from 'next/image';
 import PhotoSlider from '@/components/PhotoSlider';
 import BlastHomeFeature from '@/components/BlastHomeFeature';
 import { getUpcomingEvents } from '@/lib/events';
+import { isChristmasSeason } from '@/lib/season';
+import { ChristmasSnow, ChristmasVerse, ChristmasWreath } from '@/components/ChristmasArt';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -23,14 +25,22 @@ function SparkIcon() {
 
 export default function HomePage() {
   const upcomingEvents = getUpcomingEvents().slice(0, 2);
+  const christmas = isChristmasSeason();
   return (
-    <div className="spc-site">
+    <div className={christmas ? 'spc-site spc-site--christmas' : 'spc-site'}>
       <section className="spc-hero" aria-labelledby="spc-hero-heading">
         <div className="spc-hero-copy">
-          <p className="spc-eyebrow">Wesson, Mississippi <span aria-hidden="true">·</span> Est. 1935</p>
+          <p className="spc-eyebrow">{christmas ? 'Christmas at Springhill' : 'Wesson, Mississippi'} <span aria-hidden="true">·</span> Est. 1935</p>
           <div className="spc-hero-mark" aria-hidden="true" />
-          <h1 id="spc-hero-heading" className="spc-display">There&apos;s a place for <em>you here.</em></h1>
-          <p className="spc-hero-description">More than a Sunday service, Springhill is a church family. Come worship with us, find your people, and encounter the presence of God.</p>
+          <h1 id="spc-hero-heading" className="spc-display">{christmas ? <>O come, let us <em>adore Him.</em></> : <>There&apos;s a place for <em>you here.</em></>}</h1>
+          {christmas ? (
+            <>
+              <p className="spc-hero-description">This Christmas, there&apos;s a place for you at Springhill. Come worship with our church family and celebrate the birth of Jesus Christ.</p>
+              <p className="spc-xmas-hero-verse">For unto us a child is born, unto us a son is given.<cite>Isaiah 9:6</cite></p>
+            </>
+          ) : (
+            <p className="spc-hero-description">More than a Sunday service, Springhill is a church family. Come worship with us, find your people, and encounter the presence of God.</p>
+          )}
           <div className="spc-hero-actions">
             <Link href="/new-here" className="spc-button spc-button--green">Plan Your Visit <span className="spc-arrow" aria-hidden="true">↗</span></Link>
             <Link href="/about" className="spc-button spc-button--outline">Get to Know Us <span className="spc-arrow" aria-hidden="true">→</span></Link>
@@ -38,6 +48,7 @@ export default function HomePage() {
           <p className="spc-hero-footnote"><span aria-hidden="true" /> Everyone is welcome. No registration needed.</p>
         </div>
         <div className="spc-hero-photo spc-logo-hero">
+          {christmas && <><ChristmasSnow /><ChristmasWreath /></>}
           <Image className="spc-hero-logo-image" src="/logo-gold.png" alt="Springhill Pentecostal Church logo" fill priority sizes="(max-width: 720px) 100vw, 48vw" />
           <p className="spc-logo-hero-eyebrow">Springhill Pentecostal Church · Wesson, Mississippi</p>
           <p className="spc-logo-hero-footnote">Rooted in faith since 1935</p>
@@ -52,6 +63,8 @@ export default function HomePage() {
           <div className="spc-weekly-item"><span>Prayer Gatherings</span><strong>As announced</strong><small>Often Monday at 7 PM · <Link href="/events">Check updates ↗</Link></small></div>
         </div>
       </section>
+
+      {christmas && <ChristmasVerse />}
 
       <section className="spc-welcome" aria-labelledby="spc-welcome-heading">
         <div className="spc-container spc-welcome-grid">

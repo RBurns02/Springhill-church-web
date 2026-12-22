@@ -25,7 +25,8 @@ export default function Nav() {
       <a className="spc-skip" href="#main-content">Skip to content</a>
       <div className="spc-topline">
         <div className="spc-container">
-          <p>1090 Springhill Road · Wesson, Mississippi</p>
+          <p className="spc-topline-address">1090 Springhill Road · Wesson, Mississippi</p>
+          <p className="spc-topline-season"><span aria-hidden="true">✦</span>Merry Christmas from Springhill</p>
           <p><strong>Join us Sunday</strong> · 10:00 AM &amp; 6:00 PM · 1st Sunday at 2:00 PM only</p>
         </div>
       </div>

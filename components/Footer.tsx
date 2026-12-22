@@ -11,6 +11,7 @@ export default function Footer() {
   return (
     <footer className="spc-static-footer">
       <div className="spc-container">
+        <div className="spc-footer-season"><p>Glory to God in the highest, and on earth peace, good will toward men.</p><small>Luke 2:14 · Merry Christmas from Springhill</small></div>
         <div className="spc-footer-grid">
           <div>
             <h3>Springhill Pentecostal Church</h3>

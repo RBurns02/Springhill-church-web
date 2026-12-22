@@ -7,6 +7,8 @@ import './spc-redesign.css';
 import './spc-pages.css';
 import './spc-motion.css';
 import './spc-site-cleanup.css';
+import './spc-christmas.css';
+import { seasonScript } from '@/lib/season';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import SpcMotion from '@/components/SpcMotion';
@@ -52,8 +54,8 @@ const schema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} ${greatVibes.variable}`}>
-      <head><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /></head>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfair.variable} ${greatVibes.variable}`}>
+      <head><script dangerouslySetInnerHTML={{ __html: seasonScript }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} /></head>
       <body className="min-h-screen flex flex-col">
         <SpcMotion />
         <Nav />
